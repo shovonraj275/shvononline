@@ -438,7 +438,7 @@ ENGINEERING:[
   },
   {
     id:4,
-    NameEng: "0 jahangirnagar university",
+    NameEng: "Jahangirnagar university",
     NameBng: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
     Images: "ju.png",
     onclick: "ju()",
@@ -514,24 +514,96 @@ ENGINEERING:[
     },
 ],
 COLLEGE:[
-    {id:5,
-    NameEng: "XI Class Admiission",
+    {id:0,
+    NameEng: " 0 XI Class Admiission",
     NameBng: "একাদশ শ্রেণীর ভর্তি  ",
     Images: "xi.png",
     onclick: "xi()",
+    Sortname : "xi", 
     OutptuID: "xi_output",
     tabeloutputId: "xi_table_output", //table id
     IconID: "xi_icon",
     outmain: "xi_output_main", //main out put
-    noticepub : false,
-    notice: "CU.pdf", // notce
-    appweb: "https://gstadmission.ac.bd/site/gst-universities", //main web
-    mainweb: "https://gstadmission.ac.bd/site/gst-universities", //main web
-    appDateStart: new Date("2026-08-01"), // date start
+    noticepub : true,
+    notice: "xi.pdf", // notce
+    noticepubdate : new Date("2026-11-21"),    appweb: "http://xiclassadmission.gov.bd/", //main web
+    mainweb: "http://xiclassadmission.gov.bd/", //main web
+    appDateStart: new Date("2026-09-02"), // date start
     appstarttime :"",
-    datecount : dateCalculator("2026-09-19"),
-    appDateend: new Date("2026-09-19"), // date end
-    appendtime: BanglaTime("23:59"),},
+    datecount : dateCalculator("2026-10-10"),
+    appDateend: new Date("2026-09-10"), // date end
+    appendtime: BanglaTime("23:59"),
+    applyfee : 220,
+    applyfeebd : BanglaWordstaka(220) ,
+    // date start
+    applyresult: new Date("2026-09-18"),
+    applyresulttime: BanglaTime("18:30"),
+    appDateStart2: new Date("2026-09-02"),  appstarttime2 :"",
+    datecount2 : dateCalculator("2026-09-18"),
+    appDateend2: new Date("2026-09-10"), // date end
+    appendtime2: BanglaTime("23:59"),
+    applyfee2 : 340,
+    applyfeebd2 : BanglaWordstaka(340), 
+    collegeapplydatestart: new Date("2026-10-11"),
+    collegeapplytimestart: BanglaTime("10:00"),
+    collegeapplydateend: new Date("2026-10-15"),
+    collegeapplytimeend: BanglaTime("23:59"),
+    classstartdate : new Date("2026-10-01"),
+    secondadd : true,
+    secondappDateStart: new Date("2026-09-02"), // date start
+    secondappstarttime :"",
+    seconddatecount : dateCalculator("2026-10-10"),
+    secondappDateend: new Date("2026-09-10"), // date end
+    secondappendtime: BanglaTime("23:59"),
+    secondappDateStart2: new Date("2026-09-02"),  secondappstarttime2 :"",
+    seconddatecount2 : dateCalculator("2026-09-18"),
+    secondappDateend2: new Date("2026-09-10"), // date end
+    secondappendtime2: BanglaTime("23:59"),
+    secondcollegeapplydatestart: new Date("2026-10-11"),
+    secondcollegeapplytimestart: BanglaTime("10:00"),
+    secondcollegeapplydateend: new Date("2026-10-15"),
+    secondcollegeapplytimeend: BanglaTime("23:59"),
+  },
+],
+SCHOOL:[
+  {id:0,
+    NameEng: "School Admiission",
+    NameBng: " ভর্তি  ",
+    Images: "xi.png",
+    onclick: "sa()",
+    Sortname : "sa", 
+    OutptuID: "xi_output",
+    tabeloutputId: "xi_table_output", //table id
+    IconID: "xi_icon",
+    outmain: "xi_output_main", //main out put
+    noticepub : true,
+    notice: "xi.pdf", // notce
+    noticepubdate : new Date("2026-11-21"),    appweb: "http://xiclassadmission.gov.bd/", //main web
+    mainweb: "http://xiclassadmission.gov.bd/", //main web
+    appDateStart: new Date("2026-09-02"), // date start
+    appstarttime :"",
+    datecount : dateCalculator("2026-10-10"),
+    appDateend: new Date("2026-09-10"), // date end
+    appendtime: BanglaTime("23:59"),
+    applyfee : 220,
+    applyfeebd : BanglaWordstaka(220) ,
+    // date start
+    applyresult: new Date("2026-09-18"),
+    applyresulttime: BanglaTime("18:30"),
+    appDateStart2: new Date("2026-09-02"),  appstarttime2 :"",
+    datecount2 : dateCalculator("2026-09-18"),
+    appDateend2: new Date("2026-09-10"), // date end
+    appendtime2: BanglaTime("23:59"),
+    applyfee2 : 340,
+    applyfeebd2 : BanglaWordstaka(340), 
+    collegeapplydatestart: new Date("2026-10-11"),
+    collegeapplytimestart: BanglaTime("10:00"),
+    collegeapplydateend: new Date("2026-10-15"),
+    collegeapplytimeend: BanglaTime("23:59"),
+    classstartdate : new Date("2026-10-01"),
+    secondadd : true,
+    secondappDateStart: new Date("2026-09-02"), // date start
+  }
 ],
 }
 const mbbsid =ADDMISSIONDATA.MADICALADDATA[0].id
@@ -543,6 +615,11 @@ const jnuid = ADDMISSIONDATA.UNIVERSITYDTA[2].id;
 const gstid = ADDMISSIONDATA.UNIVERSITYDTA[3].id;
 const juid = ADDMISSIONDATA.UNIVERSITYDTA[4].id;
 const cuid = ADDMISSIONDATA.UNIVERSITYDTA[5].id;
+const xiadd = ADDMISSIONDATA.COLLEGE[0].id;
+
+const mbbseduQuf = "২০২৫-২০২৬ খ্রি. শিক্ষাবর্ষে ভর্তি পরীক্ষায় অংশগ্রহণে ইচ্ছুক প্রার্থীকে ২০২৪ সাল অথবা ২০২৫ সালে এইচএসসি/'এ' লেভেল/সমমান পরীক্ষায় উত্তীর্ণ হতে হবে। ২০২২ সালের পূর্বে এসএসসি/ 'ও' লেভেল/সমমান পরীক্ষায় উত্তীর্ণ শিক্ষার্থীরা আবেদনের যোগ্য বলে বিবেচিত হবেন না।প্রার্থীকে এসএসসি /'ও' লেভেল/সমমান পরীক্ষায় বিজ্ঞান বিভাগে উত্তীর্ণ হতে হবে এবং এইচএসসি/'এ' লেভেল/সমমান পরীক্ষায় বিজ্ঞান বিভাগসহ অবশ্যই জীববিজ্ঞান, পদার্থবিজ্ঞান ও রসায়ন থাকতে হবে।<b>এসএসসি/ 'ও' লেভেল/সমমান এবং এইচএসসি /'এ' লেভেল/সমমান দুটি পরীক্ষায় মোট জিপিএ কমপক্ষে ৮.৫০ পয়েন্ট হতে হবে। তবে এককভাবে কোনো পরীক্ষায় জিপিএ ৪.০০ পয়েন্ট এর কম থাকলে আবেদনের যোগ্য বলে বিবেচিত হবেন না।</b>";
+const afmceduquf = " ২০২৫-২০২৬ খ্রি. শিক্ষাবর্ষে ভর্তি পরীক্ষায় অংশগ্রহণে ইচ্ছুক প্রার্থীকে ২০২৪ সাল অথবা ২০২৫ সালে এইচএসসি/'এ' লেভেল/সমমান পরীক্ষায় উত্তীর্ণ হতে হবে। ২০২২ সালের পূর্বে এসএসসি/ 'ও' লেভেল/সমমান পরীক্ষায় উত্তীর্ণ শিক্ষার্থীরা আবেদনের যোগ্য বলে বিবেচিত হবেন না।প্রার্থীকে এসএসসি /'ও' লেভেল/সমমান পরীক্ষায় বিজ্ঞান বিভাগে উত্তীর্ণ হতে হবে এবং এইচএসসি/'এ' লেভেল/সমমান পরীক্ষায় বিজ্ঞান বিভাগসহ অবশ্যই জীববিজ্ঞান, পদার্থবিজ্ঞান ও রসায়ন থাকতে হবে।<b>এসএসসি/ 'ও' লেভেল/সমমান এবং এইচএসসি /'এ' লেভেল/সমমান দুটি পরীক্ষায় মোট জিপিএ কমপক্ষে ৮.৫০ পয়েন্ট হতে হবে। তবে এককভাবে কোনো পরীক্ষায় জিপিএ ৪.০০ পয়েন্ট এর কম থাকলে আবেদনের যোগ্য বলে বিবেচিত হবেন না। সকলের ক্ষেত্রে এইচএসসি/‘এ’ লেভেল/সমমান পরীক্ষায় জীববিজ্ঞানে (Biology) ন্যূনতম গ্রেড পয়েন্ট ৩.৫০ না থাকলে আবেদনের যোগ্য বলে বিবেচিত হবে না।</b>"
+const xieduqu= `২০২৪, ২০২৫ ও ২০২৬ সালে দেশের যে কোন শিক্ষা বোর্ড এবং বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয়ের অধীনে এসএসসি বা সমমানের পরীক্ষায় উত্তীর্ণ শিক্ষার্থীগণ ২০২৬-২০২৭ শিক্ষাবর্ষে নীতিমালার অন্যান্য বিধানাবলি পূরণ সাপেক্ষে কোন কলেজ/সমমানের শিক্ষা প্রতিষ্ঠানে একাদশ/সমমান শ্রেণিতে ভর্তির জন্য যোগ্য বিবেচিত হবে। <br>(ক) বিজ্ঞান গ্রুপ হতে উত্তীর্ণ শিক্ষার্থী বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা গ্রুপের যে কোনটি। তবে বিজ্ঞান গ্রুপ হতে উত্তীর্ণ শিক্ষার্থী অন্য বিভাগে একবার ভর্তি হওয়ার পর পরবর্তীতে আর বিজ্ঞান গ্রুপে প্রত্যাবর্তন করতে পারবে না <br>(খ) মানবিক গ্রুপ হতে উত্তীর্ণ শিক্ষার্থী মানবিক ও ব্যবসায় শিক্ষা গ্রুপের যে কোন একটিতে আবেদন করতে পারবে। <br>(গ) ব্যবসায় শিক্ষা গ্রুপ হতে উত্তীর্ণ শিক্ষার্থী ব্যবসায় শিক্ষা ও মানবিক গ্রুপের যে কোন একটিতে আবেদন করতে পারবে।`;
 const bnncdata =[
   {
     Nameofcourse :"০৪ বছর মেয়াদি বিএসসি ইন নার্সিং",

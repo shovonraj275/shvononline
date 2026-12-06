@@ -149,6 +149,8 @@ function bkasss() {
 }
 // <!-- ========== End Section ========== -->
 
+
+
 // <!-- ========== End Section ========== -->
 let year = new Date().getFullYear();
 document.getElementById("Year").innerHTML = year;
@@ -284,115 +286,75 @@ const notnoticePUb = `<h1 ‍style="font-size: 40px;font-weight: lighter;text-al
 
 // * For alll
 
-
-const allData = Object.values(ADDMISSIONDATA)
-  .flatMap(data => Array.isArray(data) ? data : [data]);
+const allData = Object.values(ADDMISSIONDATA).flatMap((data) =>
+  Array.isArray(data) ? data : [data],
+);
 // js
 // ========================================
 // SORT FUNCTION
 // ========================================
 
 function sortAdmissionData(data, type) {
-
   const list = [...data];
-
 
   // -------------------------
   // A → Z
   // -------------------------
 
   if (type === "az") {
-
     return list.sort((a, b) =>
-      (a.NameEng || "").localeCompare(
-        (b.NameEng || ""),
-        undefined,
-        {
-          sensitivity: "base"
-        }
-      )
+      (a.NameEng || "").localeCompare(b.NameEng || "", undefined, {
+        sensitivity: "base",
+      }),
     );
-
   }
-
 
   // -------------------------
   // Date
   // -------------------------
 
   if (type === "date") {
-
-    return list.sort((a, b) =>
-      new Date(b.appDateend)-
-    new Date(a.appDateend) 
-      
-    );
-
+    return list.sort((a, b) => new Date(b.appDateend) - new Date(a.appDateend));
   }
 
   if (type === "date2") {
-
-    return list.sort((a, b) =>
-             new Date(b.noticepubdate)-new Date(a.noticepubdate)
+    return list.sort(
+      (a, b) => new Date(b.noticepubdate) - new Date(a.noticepubdate),
     );
-
   }
-
 
   // কোনো sort না থাকলে
   return list;
-
 }
 
 // SEARCH + SORT FUNCTION
 function filterAdmission() {
   // 1. Search value
-  const searchInput =
-    document.getElementById("searchjs");
+  const searchInput = document.getElementById("searchjs");
 
-  const searchValue =
-    searchInput
-      ? searchInput.value.trim().toLowerCase()
-      : "";
+  const searchValue = searchInput ? searchInput.value.trim().toLowerCase() : "";
   // 2. Sort value
-  const sortInput =
-    document.getElementById("sortjs");
+  const sortInput = document.getElementById("sortjs");
 
-  const sortValue =
-    sortInput
-      ? sortInput.value
-      : "";
+  const sortValue = sortInput ? sortInput.value : "";
   // 3. Search / Filter
 
-
-  const filteredData = allData.filter(data => {
-    const nameEng =
-      data.NameEng?.toLowerCase() || "";
-    const nameBng =
-      data.NameBng || "";
-    const sortname =
-      data.Sortname || "";
+  const filteredData = allData.filter((data) => {
+    const nameEng = data.NameEng?.toLowerCase() || "";
+    const nameBng = data.NameBng || "";
+    const sortname = data.Sortname || "";
     return (
       nameEng.includes(searchValue) ||
       nameBng.includes(searchValue) ||
-      sortname.includes(searchValue) 
+      sortname.includes(searchValue)
     );
-
   });
-
-
 
   // ======================================
   // 4. Sort
   // ======================================
 
-  const sortedData =
-    sortAdmissionData(
-      filteredData,
-      sortValue
-    );
-
-
+  const sortedData = sortAdmissionData(filteredData, sortValue);
 
   // ======================================
   // 5. HTML তৈরি
@@ -400,196 +362,111 @@ function filterAdmission() {
 
   let alloptp = "";
 
-
-  sortedData.forEach(data => {
-
-    alloptp += createAdmissionHTML(
-      data,
-      "all_result_"
-    );
-
+  sortedData.forEach((data) => {
+    alloptp += createAdmissionHTML(data, "all_result_");
   });
-
-
 
   // ======================================
   // 6. Main result
   // ======================================
 
-  const allOutput =
-    document.getElementById("all_opt");
-      if (allOutput) {
-    allOutput.innerHTML =
-      alloptp;
+  const allOutput = document.getElementById("all_opt");
+  if (allOutput) {
+    allOutput.innerHTML = alloptp;
   }
-  const mbbsOutput =
-    document.getElementById(
-      "all_result_mbbs_table_output"
-    );
+  const mbbsOutput = document.getElementById("all_result_mbbs_table_output");
   if (mbbsOutput) {
-    mbbsOutput.innerHTML =
-      mbbsmianopt + tableFooter;
+    mbbsOutput.innerHTML = mbbsmianopt + tableFooter;
   }
-  const afmcOutput =
-    document.getElementById(
-      "all_result_afmc_table_output"
-    );
+  const afmcOutput = document.getElementById("all_result_afmc_table_output");
   if (afmcOutput) {
-    afmcOutput.innerHTML =
-      afmcmianopt + tableFooter;
+    afmcOutput.innerHTML = afmcmianopt + tableFooter;
   }
-  const bnmcOutput =
-    document.getElementById(
-      "all_result_bnnc_table_output"
-    );
-
+  const bnmcOutput = document.getElementById("all_result_bnnc_table_output");
 
   if (bnmcOutput) {
-    bnmcOutput.innerHTML =
-      bnmcotp;
+    bnmcOutput.innerHTML = bnmcotp;
   }
-  const juOutput =
-    document.getElementById(
-      "all_result_ju_table_output"
-    );
+  const juOutput = document.getElementById("all_result_ju_table_output");
   if (juOutput) {
-
-    juOutput.innerHTML =
-      jufinalopt;
+    juOutput.innerHTML = jufinalopt;
   }
-  const DUOutput =
-    document.getElementById(
-      "all_result_du_table_output"
-    );
+  const DUOutput = document.getElementById("all_result_du_table_output");
   if (DUOutput) {
-    DUOutput.innerHTML =
-      dufinalopt;
+    DUOutput.innerHTML = dufinalopt;
   }
-  const RUOutput =
-    document.getElementById(
-      "all_result_ru_table_output"
-    );
+  const RUOutput = document.getElementById("all_result_ru_table_output");
   if (RUOutput) {
-    RUOutput.innerHTML =
-      rufinalopt;
+    RUOutput.innerHTML = rufinalopt;
   }
-  const GSTOutput =
-    document.getElementById(
-      "all_result_gst_table_output"
-    );
-
+  const GSTOutput = document.getElementById("all_result_gst_table_output");
 
   if (GSTOutput) {
-
-    GSTOutput.innerHTML =
-      gstfinalopt;
-
+    GSTOutput.innerHTML = gstfinalopt;
   }
-  const JUOutput =
-    document.getElementById(
-      "all_result_ju_table_output"
-    );
-
+  const JUOutput = document.getElementById("all_result_ju_table_output");
 
   if (JUOutput) {
-
-    JUOutput.innerHTML =
-      jufinalopt;
-
-  } 
-  const jnuOutput =
-    document.getElementById(
-      "all_result_jnu_table_output"
-    );
-  if (jnuOutput) {
-
-    jnuOutput.innerHTML =
-      jnufinalopt;
-
+    JUOutput.innerHTML = jufinalopt;
   }
-
+  const jnuOutput = document.getElementById("all_result_jnu_table_output");
+  if (jnuOutput) {
+    jnuOutput.innerHTML = jnufinalopt;
+  }
+  const xiOutput = document.getElementById("all_result_xi_table_output");
+  if (xiOutput) {
+    xiOutput.innerHTML = xiaddopt;
+  }
 }
-
-
 
 // ========================================
 // SEARCH EVENT
 // ========================================
 
-const searchInput =
-  document.getElementById("searchjs");
-
+const searchInput = document.getElementById("searchjs");
 
 if (searchInput) {
-
-  searchInput.addEventListener(
-    "input",
-    filterAdmission
-  );
-
+  searchInput.addEventListener("input", filterAdmission);
 }
-
-
 
 // ========================================
 // SORT EVENT
 // ========================================
 
-const sortInput =
-  document.getElementById("sortjs");
-
+const sortInput = document.getElementById("sortjs");
 
 if (sortInput) {
-
-  sortInput.addEventListener(
-    "change",
-    filterAdmission
-  );
-
+  sortInput.addEventListener("change", filterAdmission);
 }
-
-
 
 // ========================================
 // TEST SORT
 // ========================================
 
-const sortdata =
-  sortAdmissionData(
-    allData,
-    "az"
-  );
-
+const sortdata = sortAdmissionData(allData, "az");
 
 console.log(sortdata);
 
-
-
 let html = "";
 
-  sortdata.forEach(data => {
-    html += createAdmissionHTML(data, "all_");
-  });
+sortdata.forEach((data) => {
+  html += createAdmissionHTML(data, "all_");
+});
 
-
-  // Output
-  document.getElementById("all_opt").innerHTML = html;
+// Output
+document.getElementById("all_opt").innerHTML = html;
 let madicalOPTmian = "";
 
 ADDMISSIONDATA.MADICALADDATA.forEach(function (data) {
-
   madicalOPTmian += createAdmissionHTML(data, "medical_");
-
 });
 
-document.getElementById("madicalOPTmian").innerHTML =madicalOPTmian;
+document.getElementById("madicalOPTmian").innerHTML = madicalOPTmian;
 
 let universityOPTmian = "";
 
 ADDMISSIONDATA.UNIVERSITYDTA.forEach(function (data) {
-
   universityOPTmian += createAdmissionHTML(data, "university_");
-
 });
 
 document.getElementById("university_opt").innerHTML = universityOPTmian;
@@ -597,41 +474,176 @@ document.getElementById("university_opt").innerHTML = universityOPTmian;
 let engineeringOPTmian = "";
 
 ADDMISSIONDATA.ENGINEERING.forEach(function (data) {
-
   engineeringOPTmian += createAdmissionHTML(data, "engineering_");
-
 });
 
-document.getElementById("engineeringOPTmian").innerHTML =  engineeringOPTmian;
+document.getElementById("engineeringOPTmian").innerHTML = engineeringOPTmian;
 let collegeOPTmian = "";
 
 ADDMISSIONDATA.COLLEGE.forEach(function (data) {
-
   collegeOPTmian += createAdmissionHTML(data, "college_");
-
 });
+document.getElementById("college_opt").innerHTML = collegeOPTmian;
+let schoolOPTmian = "";
 
-document.getElementById("college_opt").innerHTML =
-  collegeOPTmian;;
+ADDMISSIONDATA.SCHOOL.forEach(function (data) {
+  schoolOPTmian += createAdmissionHTML(data, "school_");
+});
+document.getElementById("school_opt").innerHTML = schoolOPTmian;
+
+// college
+const xiaddnoticepub = ADDMISSIONDATA.COLLEGE[xiadd].noticepub;
+
+const secondaddval = ADDMISSIONDATA.COLLEGE[xiadd].secondadd;
+if(secondaddval === true){
+  seconddata =`
+  <tr>
+          <th colspan="2" style="text-align: center;">দ্বিতীয় আবেদনের সময়সীমা</th>
+        </tr>
+        <tr>
+      <td>আবদেন শুরুর তারিখ ও সময়</td>
+      <td style="width: 50%"> ${ADDMISSIONDATA.COLLEGE[xiadd].appDateStart.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.COLLEGE[xiadd].appstarttime}</td>
+    </tr> 
+    <tr>
+      <td>আবদেন শেষের তারিখ</td>
+      <td style="width: 50%"> ${ADDMISSIONDATA.COLLEGE[xiadd].appDateend.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.COLLEGE[xiadd].appendtime}</td>
+    </tr> 
+    <tr>
+      <td>আবদেন বর্তমান অবস্থান</td>
+      <td style="width: 50%">${ADDMISSIONDATA.COLLEGE[xiadd].datecount}।</td>
+    </tr> 
+    <tr>
+      <th colspan="2" style="text-align: center;">নিশ্চয়নের সময়সীমা</th>
+    </tr>
+    <td>আবদেন শুরুর তারিখ ও সময়</td>
+      <td style="width: 50%"> ${ADDMISSIONDATA.COLLEGE[xiadd].appDateStart.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.COLLEGE[xiadd].appstarttime}</td>
+    </tr> 
+    <tr>
+      <td>আবদেন শেষের তারিখ</td>
+      <td style="width: 50%"> ${ADDMISSIONDATA.COLLEGE[xiadd].appDateend.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.COLLEGE[xiadd].appendtime}</td>
+    </tr> 
+    <tr>
+      <td>আবদেন বর্তমান অবস্থান</td>
+      <td style="width: 50%">${ADDMISSIONDATA.COLLEGE[xiadd].datecount}।</td>
+    </tr>
+    <tr>
+      <th colspan="2" style="text-align: center;">কলেজে ভর্তি প্রক্রিয়া অবেদন সময়সীমf</th>
+    </tr>
+    <tr>
+      <td>ভর্তি শুরুর তারিখ</td>
+      <td>${ADDMISSIONDATA.COLLEGE[xiadd].collegeapplydatestart.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.COLLEGE[xiadd].collegeapplytimestart}</td>
+    </tr>    
+    <tr>
+    <td>ভর্তি শেষের তারিখ</td>
+      <td>${ADDMISSIONDATA.COLLEGE[xiadd].collegeapplydateend.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.COLLEGE[xiadd].collegeapplytimeend}</td>
+    </tr>
+  `
+}else{
+  seconddata =``;
+}
+console.log(secondaddval)
+const xifinalopt = `
+${tableHTMLHeadall}
+        <tr>
+          <td colspan="2">${xieduqu}</td>
+        </tr>
+       ${timetablehead}
+        <tr>
+      <td>আবদেন শুরুর তারিখ ও সময়</td>
+      <td style="width: 50%"> ${ADDMISSIONDATA.COLLEGE[xiadd].appDateStart.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.COLLEGE[xiadd].appstarttime}</td>
+    </tr> 
+    <tr>
+      <td>আবদেন শেষের তারিখ</td>
+      <td style="width: 50%"> ${ADDMISSIONDATA.COLLEGE[xiadd].appDateend.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.COLLEGE[xiadd].appendtime}</td>
+    </tr> 
+    <tr>
+      <td>আবদেন বর্তমান অবস্থান</td>
+      <td style="width: 50%">${ADDMISSIONDATA.COLLEGE[xiadd].datecount}।</td>
+    </tr> 
+    ${applyfeeheader}
+      <tr>
+      <td style="width:50%">আবেদন ফি</td>
+      <td>${ADDMISSIONDATA.COLLEGE[xiadd].applyfee.toLocaleString("bn-BD")} (${ADDMISSIONDATA.COLLEGE[xiadd].applyfeebd})</td>
+    </tr>
+    <tr>
+      <th colspan="2" style="text-align: center;">আবেদন ফলাফল প্রকাশ</th>
+    </tr>
+    <tr>
+      <td colspan="2" >একাদশ শ্রেণীর ভর্তির আবেদনের ফলাফল  প্রকাশ হবে আগামী ${ADDMISSIONDATA.COLLEGE[xiadd].applyresult.toLocaleDateString("bn-BD" , dateBangla)} ${ADDMISSIONDATA.COLLEGE[xiadd].applyresulttime} । </td>
+    </tr>
+    <tr>
+      <th colspan="2" style="text-align: center;">নিশ্চয়নের সময়সীমা</th>
+    </tr>
+    <td>আবদেন শুরুর তারিখ ও সময়</td>
+      <td style="width: 50%"> ${ADDMISSIONDATA.COLLEGE[xiadd].appDateStart.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.COLLEGE[xiadd].appstarttime}</td>
+    </tr> 
+    <tr>
+      <td>আবদেন শেষের তারিখ</td>
+      <td style="width: 50%"> ${ADDMISSIONDATA.COLLEGE[xiadd].appDateend.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.COLLEGE[xiadd].appendtime}</td>
+    </tr> 
+    <tr>
+      <td>আবদেন বর্তমান অবস্থান</td>
+      <td style="width: 50%">${ADDMISSIONDATA.COLLEGE[xiadd].datecount}।</td>
+    </tr>
+    <tr>
+      <th colspan="2" style="text-align: center;"> নিশ্চয়ন ফি এর টাকার পরিমান</th>
+    </tr>
+    <tr>
+      <td >নিশ্চয়ন ফি</td>
+      <td >${ADDMISSIONDATA.COLLEGE[xiadd].applyfee2.toLocaleString("bn-BD")}(${ADDMISSIONDATA.COLLEGE[xiadd].applyfeebd2})</td>
+    </tr>
+    <tr>
+      <th colspan="2" style="text-align: center;">কলেজে ভর্তি প্রক্রিয়া অবেদন সময়সীমf</th>
+    </tr>
+    <tr>
+      <td>ভর্তি শুরুর তারিখ</td>
+      <td>${ADDMISSIONDATA.COLLEGE[xiadd].collegeapplydatestart.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.COLLEGE[xiadd].collegeapplytimestart}</td>
+    </tr>    
+    <tr>
+    <td>ভর্তি শেষের তারিখ</td>
+      <td>${ADDMISSIONDATA.COLLEGE[xiadd].collegeapplydateend.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.COLLEGE[xiadd].collegeapplytimeend}</td>
+    </tr>
+    <tr>
+      <th colspan="2" style="text-align: center;">ক্লাশ শুরু</th>
+    </tr>
+    <tr>
+      <td>ক্লাশ শুরুর তারিখ</td>
+      <td>${ADDMISSIONDATA.COLLEGE[xiadd].classstartdate.toLocaleDateString("bn-BD", dateBangla)}</td>
+    </tr>   
+    ${seconddata}
+
+    ${tableFooter}
+    <p class="notice_date"> নোটিশ প্রকাশের তারিখ : ${ADDMISSIONDATA.COLLEGE[xiadd].noticepubdate.toLocaleDateString("bn-BD", dateBangla)} </p> ${note}
+`;
+if (xiaddnoticepub === true) {
+  xiaddopt = xifinalopt;
+} else xiaddopt = `${notnoticePUb}`;
+document.getElementById("college_xi_table_output").innerHTML = xiaddopt;
+document.getElementById("all_xi_table_output").innerHTML = xiaddopt;
+
+
+
 let mbbsnotivcepub = ADDMISSIONDATA.MADICALADDATA[mbbsid].noticepub;
 let mbbsadmitdn = ADDMISSIONDATA.MADICALADDATA[mbbsid].admitdn;
-if (mbbsadmitdn ===true) {
-  admitmbbs= ` ${admitcardheaderall}
-  <td colspan="2"> ${ADDMISSIONDATA.MADICALADDATA[mbbsid].NameBng} এর প্রবেশপত্র আগামী  ${ADDMISSIONDATA.MADICALADDATA[mbbsid].admitdndatestart.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.MADICALADDATA[mbbsid].admitdntimestart} হতে ${ADDMISSIONDATA.MADICALADDATA[mbbsid].admitdndateend.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.MADICALADDATA[mbbsid].admitdntimeend} পর্যন্ত প্রবেশপত্র ডাউনলোড করা যাবে।</td>`
+if (mbbsadmitdn === true) {
+  admitmbbs = ` ${admitcardheaderall}
+  <td colspan="2"> ${ADDMISSIONDATA.MADICALADDATA[mbbsid].NameBng} এর প্রবেশপত্র আগামী  ${ADDMISSIONDATA.MADICALADDATA[mbbsid].admitdndatestart.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.MADICALADDATA[mbbsid].admitdntimestart} হতে ${ADDMISSIONDATA.MADICALADDATA[mbbsid].admitdndateend.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.MADICALADDATA[mbbsid].admitdntimeend} পর্যন্ত প্রবেশপত্র ডাউনলোড করা যাবে।</td>`;
 } else {
-  admitmbbs= ``
-}  mbbsresult = ADDMISSIONDATA.MADICALADDATA[mbbsid].examresult 
-  if(mbbsresult === true){
-    mbbsresulthtml = `${reusltheaderall}
+  admitmbbs = ``;
+}
+mbbsresult = ADDMISSIONDATA.MADICALADDATA[mbbsid].examresult;
+if (mbbsresult === true) {
+  mbbsresulthtml = `${reusltheaderall}
      <tr>
       <td colspan="2"> ${ADDMISSIONDATA.MADICALADDATA[mbbsid].NameBng} এর ভর্তি পরীক্ষার ফলাফল  ${ADDMISSIONDATA.MADICALADDATA[mbbsid].examresultdate.toLocaleDateString("bn-BD", dateBangla)} তারিখে  ${ADDMISSIONDATA.MADICALADDATA[mbbsid].examresulttme} এর এ প্রকাাশ করা হবে।</td>
-    </tr> `
-  }else{mbbsresulthtml=``}
+    </tr> `;
+} else {
+  mbbsresulthtml = ``;
+}
 if (mbbsnotivcepub === true) {
   mbbsmianopt = `${tableHTMLHeadall}
   </tr><td colspan="2" sytle="text-align: justify;">
-  ২০২৫-২০২৬ খ্রি. শিক্ষাবর্ষে ভর্তি পরীক্ষায় অংশগ্রহণে ইচ্ছুক প্রার্থীকে ২০২৪ সাল অথবা ২০২৫ সালে এইচএসসি/'এ' লেভেল/সমমান পরীক্ষায় উত্তীর্ণ হতে হবে। ২০২২ সালের পূর্বে এসএসসি/ 'ও' লেভেল/সমমান পরীক্ষায় উত্তীর্ণ শিক্ষার্থীরা আবেদনের যোগ্য বলে বিবেচিত হবেন না।প্রার্থীকে এসএসসি /'ও' লেভেল/সমমান পরীক্ষায় বিজ্ঞান বিভাগে উত্তীর্ণ হতে হবে এবং এইচএসসি/'এ' লেভেল/সমমান পরীক্ষায় বিজ্ঞান বিভাগসহ অবশ্যই জীববিজ্ঞান, পদার্থবিজ্ঞান ও রসায়ন থাকতে হবে।
-<b>এসএসসি/ 'ও' লেভেল/সমমান এবং এইচএসসি /'এ' লেভেল/সমমান দুটি পরীক্ষায় মোট জিপিএ কমপক্ষে ৮.৫০ পয়েন্ট হতে হবে। তবে এককভাবে কোনো পরীক্ষায় জিপিএ ৪.০০ পয়েন্ট এর কম থাকলে আবেদনের যোগ্য বলে বিবেচিত হবেন না।</b>
+  ${mbbseduQuf}
   </td></tr>
   ${timetablehead}
   
@@ -667,35 +679,36 @@ if (mbbsnotivcepub === true) {
     </tr>
     ${mbbsresulthtml}
     ${tableFooter}<p class="notice_date"> নোটিশ প্রকাশের তারিখ : ${ADDMISSIONDATA.MADICALADDATA[mbbsid].noticepubdate.toLocaleDateString("bn-BD", dateBangla)} </p> ${note}
-  `
-
+  `;
 } else {
-  mbbsmianopt =`${notnoticePUb}`
+  mbbsmianopt = `${notnoticePUb}`;
 }
-document.getElementById("all_mbbs_table_output").innerHTML=mbbsmianopt +tableFooter
-document.getElementById("medical_mbbs_table_output").innerHTML=mbbsmianopt;
+document.getElementById("all_mbbs_table_output").innerHTML =
+  mbbsmianopt + tableFooter;
+document.getElementById("medical_mbbs_table_output").innerHTML = mbbsmianopt;
 // mediacl teble
 
 let afmcnotivcepub = ADDMISSIONDATA.MADICALADDATA[afmcid].noticepub;
 let afmcadmitdn = ADDMISSIONDATA.MADICALADDATA[afmcid].admitdn;
-if (afmcadmitdn ===true) {
-  admitafmc= ` ${admitcardheaderall}
-  <td colspan="2"> ${ADDMISSIONDATA.MADICALADDATA[afmcid].NameBng} এর প্রবেশপত্র আগামী  ${ADDMISSIONDATA.MADICALADDATA[afmcid].admitdndatestart.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.MADICALADDATA[afmcid].admitdntimestart} হতে ${ADDMISSIONDATA.MADICALADDATA[afmcid].admitdndateend.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.MADICALADDATA[afmcid].admitdntimeend} পর্যন্ত প্রবেশপত্র ডাউনলোড করা যাবে।</td>`
+if (afmcadmitdn === true) {
+  admitafmc = ` ${admitcardheaderall}
+  <td colspan="2"> ${ADDMISSIONDATA.MADICALADDATA[afmcid].NameBng} এর প্রবেশপত্র আগামী  ${ADDMISSIONDATA.MADICALADDATA[afmcid].admitdndatestart.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.MADICALADDATA[afmcid].admitdntimestart} হতে ${ADDMISSIONDATA.MADICALADDATA[afmcid].admitdndateend.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.MADICALADDATA[afmcid].admitdntimeend} পর্যন্ত প্রবেশপত্র ডাউনলোড করা যাবে।</td>`;
 } else {
-  admitafmc= ``
-}  afmcresult = ADDMISSIONDATA.MADICALADDATA[afmcid].examresult 
-  if(afmcresult === true){
-    afmcresulthtml = `${reusltheaderall}
+  admitafmc = ``;
+}
+afmcresult = ADDMISSIONDATA.MADICALADDATA[afmcid].examresult;
+if (afmcresult === true) {
+  afmcresulthtml = `${reusltheaderall}
      <tr>
       <td colspan="2"> ${ADDMISSIONDATA.MADICALADDATA[afmcid].NameBng} এর ভর্তি পরীক্ষার ফলাফল  ${ADDMISSIONDATA.MADICALADDATA[afmcid].examresultdate.toLocaleDateString("bn-BD", dateBangla)} তারিখে  ${ADDMISSIONDATA.MADICALADDATA[afmcid].examresulttme} এ প্রকাাশ করা হবে।</td>
-    </tr> `
-  }else{afmcresulthtml=``}
+    </tr> `;
+} else {
+  afmcresulthtml = ``;
+}
 if (afmcnotivcepub === true) {
   afmcmianopt = `${tableHTMLHeadall}
   </tr><td colspan="2" sytle="text-align: justify;">
-  ২০২৫-২০২৬ খ্রি. শিক্ষাবর্ষে ভর্তি পরীক্ষায় অংশগ্রহণে ইচ্ছুক প্রার্থীকে ২০২৪ সাল অথবা ২০২৫ সালে এইচএসসি/'এ' লেভেল/সমমান পরীক্ষায় উত্তীর্ণ হতে হবে। ২০২২ সালের পূর্বে এসএসসি/ 'ও' লেভেল/সমমান পরীক্ষায় উত্তীর্ণ শিক্ষার্থীরা আবেদনের যোগ্য বলে বিবেচিত হবেন না।প্রার্থীকে এসএসসি /'ও' লেভেল/সমমান পরীক্ষায় বিজ্ঞান বিভাগে উত্তীর্ণ হতে হবে এবং এইচএসসি/'এ' লেভেল/সমমান পরীক্ষায় বিজ্ঞান বিভাগসহ অবশ্যই জীববিজ্ঞান, পদার্থবিজ্ঞান ও রসায়ন থাকতে হবে।
-<b>এসএসসি/ 'ও' লেভেল/সমমান এবং এইচএসসি /'এ' লেভেল/সমমান দুটি পরীক্ষায় মোট জিপিএ কমপক্ষে ৮.৫০ পয়েন্ট হতে হবে। তবে এককভাবে কোনো পরীক্ষায় জিপিএ ৪.০০ পয়েন্ট এর কম থাকলে আবেদনের যোগ্য বলে বিবেচিত হবেন না। সকলের ক্ষেত্রে এইচএসসি/‘এ’ লেভেল/সমমান পরীক্ষায় জীববিজ্ঞানে (Biology) ন্যূনতম গ্রেড পয়েন্ট ৩.৫০
-না থাকলে আবেদনের যোগ্য বলে বিবেচিত হবে না।</b>
+  ${afmceduquf}
   </td></tr>
   ${timetablehead}
   
@@ -730,29 +743,27 @@ if (afmcnotivcepub === true) {
     <td>পরীক্ষার ধরণ</td>
     <td>${ADDMISSIONDATA.MADICALADDATA[afmcid].examtype}</td>
     ${afmcresulthtml}${tableFooter}<p class="notice_date"> নোটিশ প্রকাশের তারিখ : ${ADDMISSIONDATA.MADICALADDATA[afmcid].noticepubdate.toLocaleDateString("bn-BD", dateBangla)} </p> ${note}
-  `
-
+  `;
 } else {
-  afmcmianopt =`${notnoticePUb}`
+  afmcmianopt = `${notnoticePUb}`;
 }
-document.getElementById("all_afmc_table_output").innerHTML=afmcmianopt ;
-document.getElementById("medical_afmc_table_output").innerHTML=afmcmianopt;
+document.getElementById("all_afmc_table_output").innerHTML = afmcmianopt;
+document.getElementById("medical_afmc_table_output").innerHTML = afmcmianopt;
 
-
-let bnmcotpcourse ="";
-let bnnmcapplyfee ="";
-bnncdata.forEach(function(bnmcata){
-  bnmcotpcourse +=` <tr>
+let bnmcotpcourse = "";
+let bnnmcapplyfee = "";
+bnncdata.forEach(function (bnmcata) {
+  bnmcotpcourse += ` <tr>
           <td>${bnmcata.Nameofcourse}</td>
           <td style="width: 50%;text-align: justify;">${bnmcata.result}</td>
           </tr>
           
-          `
-          bnnmcapplyfee += `<tr>
+          `;
+  bnnmcapplyfee += `<tr>
           <td>${bnmcata.Nameofcourse}</td>
           <td style="width: 50%;text-align: justify;">${bnmcata.applyfee.toLocaleString("bn-BD")} (${bnmcata.applyfeebd})</td>
-          </tr>`
-})
+          </tr>`;
+});
 bnmctime = `
     ${timetablehead}
     <tr>
@@ -767,11 +778,9 @@ bnmctime = `
       <td>আবদেন বর্তমান অবস্থান</td>
       <td style="width: 50%">${ADDMISSIONDATA.MADICALADDATA[bnmcid].datecount}।</td>
     </tr>
-    ${applyfeeheader} `
+    ${applyfeeheader} `;
 
-
-
-   bnmcotherhhtml =`
+bnmcotherhhtml = `
     ${admitcardheaderall}
     <tr>
       <td colspan="2">এর প্রবেশপত্র আগামী শনিবার, ১৫ আগস্ট, ২০২৬ বিকাল ৪টা ৩০ মিনিট হতে মঙ্গলবার, ১৮ আগস্ট, ২০২৬ রাত ১১টা ৫৯ মিনিট পর্যন্ত প্রবেশপত্র ডাউনলোড করা যাবে।  </td>
@@ -796,19 +805,16 @@ bnmctime = `
       </td>
     </tr>
   
-    `
+    `;
 
-
-
-    
 bnmcnoticpub = ADDMISSIONDATA.MADICALADDATA[bnmcid].noticepub;
 
-bnmcfiOPT = `${tableHTMLHeadall} ${bnmcotpcourse}${bnmctime}${bnnmcapplyfee}${bnmcotherhhtml}${tableFooter} <p class="notice_date"> নোটিশ প্রকাশের তারিখ : ${ADDMISSIONDATA.MADICALADDATA[bnmcid].noticepubdate.toLocaleDateString("bn-BD", dateBangla)} </p>${note}` ;
+bnmcfiOPT = `${tableHTMLHeadall} ${bnmcotpcourse}${bnmctime}${bnnmcapplyfee}${bnmcotherhhtml}${tableFooter} <p class="notice_date"> নোটিশ প্রকাশের তারিখ : ${ADDMISSIONDATA.MADICALADDATA[bnmcid].noticepubdate.toLocaleDateString("bn-BD", dateBangla)} </p>${note}`;
 
 if (bnmcnoticpub === true) {
-  bnmcotp =`${bnmcfiOPT}`;
+  bnmcotp = `${bnmcfiOPT}`;
 } else {
-  bnmcotp = `${notnoticePUb}`
+  bnmcotp = `${notnoticePUb}`;
 }
 document.getElementById("all_bnnc_table_output").innerHTML = bnmcotp;
 document.getElementById("medical_bnnc_table_output").innerHTML = bnmcotp;
@@ -828,37 +834,38 @@ let dutableexamresulthead = "";
 let dutableexamresult = "";
 
 DUInfo.forEach(function (dudata) {
-  // * result srction 
+  // * result srction
   dutableResult += `<tr>
       <td>${dudata.NameofUnit}</td>
       <td style="width: 50%;text-align: justify;"> ${dudata.result}</td>
     </tr>  <!-- Result-->`;
   // *fee section
-    dutablefee += `<tr>
+  dutablefee += `<tr>
       <td>${dudata.NameofUnit}</td>
       <td style="width: 50%;"> ${dudata.applyfee.toLocaleString("bn-BD")} (${dudata.applyfeebd}) </td>
     </tr>`;
-    applyfeeunithtml = `${applyfeeunit}`
+  applyfeeunithtml = `${applyfeeunit}`;
   // * admit section
-  let duadmitdownloduintwis = ADDMISSIONDATA.UNIVERSITYDTA[duid].admitdnunitwise; //admit true flase
+  let duadmitdownloduintwis =
+    ADDMISSIONDATA.UNIVERSITYDTA[duid].admitdnunitwise; //admit true flase
   let duadmitdownlod = ADDMISSIONDATA.UNIVERSITYDTA[duid].admitdn;
   // ? admit card section
   if (duadmitdownlod === true && duadmitdownloduintwis === false) {
     dutableadmit = `${admitcardheaderall}
       <td colspan="2">সাকল ইউনিটের প্রবেশপত্র ডাউনলোডের আগামী ${ADDMISSIONDATA.UNIVERSITYDTA[duid].admitDNUnitwisdatestart.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.UNIVERSITYDTA[duid].admitDNUnitwistimestart} হতে ${ADDMISSIONDATA.UNIVERSITYDTA[duid].admitDNUnitwisdateend.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.UNIVERSITYDTA[duid].admitDNUnitwistimeend} পর্যন্ত প্রবেশপত্র সংগ্রহ করা যাবে।</td>
     </tr>`;
-  } 
+  }
   // admit down unit
   else if (duadmitdownlod === true && duadmitdownloduintwis === true) {
     // unitwise
-    duadmitheadunit=  `${admitcardheaderall}${universityunitdatetime}`
+    duadmitheadunit = `${admitcardheaderall}${universityunitdatetime}`;
     dutableadmit += `<tr>
       <td>${dudata.NameofUnit}</td>
       <td style="width: 50%;text-align: justify;"> ${dudata.admitdnstart.toLocaleDateString("bn-BD", dateBangla)} ${dudata.admitdnstartTtime} হতে ${dudata.admitdnend.toLocaleDateString("bn-BD", dateBangla)} ${dudata.admitdnendTime} পর্যন্ত প্রবেশপত্র সংগ্রহ করা যাবে। </td>
       
     </tr>`;
   }
-  //* exam section 
+  //* exam section
   let uintwiseExam = ADDMISSIONDATA.UNIVERSITYDTA[duid].examUnitwise; //admit true flase
   // * False for Unit-wise NO , true for Unit-wise yes
   if (uintwiseExam === false) {
@@ -867,13 +874,13 @@ DUInfo.forEach(function (dudata) {
 <td colspan="2">সাকল ইউনিটের ভর্তি  পরীক্ষা আগামী ${ADDMISSIONDATA.UNIVERSITYDTA[duid].examteststart.toLocaleDateString("bn-BD", dateBangla)} হতে ${ADDMISSIONDATA.UNIVERSITYDTA[duid].examtestend.toLocaleDateString("bn-BD", dateBangla)} মধ্যে ${ADDMISSIONDATA.UNIVERSITYDTA[duid].examCenter}  অনুষ্টিত হবে। উক্ত ভর্তি পরীক্ষাটি ${ADDMISSIONDATA.UNIVERSITYDTA[duid].examtype} প্রশ্নে অনুষ্টিত হবে। </td>      
     </tr>`;
   } else if (uintwiseExam === true) {
-    duexamheadunit=  `${examheaderall}${universityunitdatetime}`
+    duexamheadunit = `${examheaderall}${universityunitdatetime}`;
     dutableexam += `<tr>
 <td>${dudata.NameofUnit}</td>
       <td style="width: 50%"> ${dudata.examdate.toLocaleDateString("bn-BD", dateBangla)} ${dudata.examtime} ।  </td>
       
     </tr>`;
-    dutableexmacente= `
+    dutableexmacente = `
             <tr>
               <td>পরীক্ষার কেন্দ্র</td>
               <td>${ADDMISSIONDATA.UNIVERSITYDTA[duid].examCenter} অনুষ্টিত হবে।</td>
@@ -888,21 +895,33 @@ DUInfo.forEach(function (dudata) {
   const duexamresult = ADDMISSIONDATA.UNIVERSITYDTA[duid].examresult;
   const duexamresultunit = ADDMISSIONDATA.UNIVERSITYDTA[duid].examresultUnitwis;
   const duexamresultafter = ADDMISSIONDATA.UNIVERSITYDTA[duid].examrestultafter;
-  if (duexamresult === true && duexamresultunit === false && duexamresultafter ===false) {
+  if (
+    duexamresult === true &&
+    duexamresultunit === false &&
+    duexamresultafter === false
+  ) {
     //result   uint and after false
     dutableexamresult = `${reusltheaderall}
               <td colspan="2">আগামী ${ADDMISSIONDATA.UNIVERSITYDTA[duid].examresultdate.toLocaleDateString("bn-BD", dateBangla)} তারিখে ${ADDMISSIONDATA.UNIVERSITYDTA[duid].examresulttme} ভর্তি পরীক্ষার ফলাফল প্রকাাশ করা হবে।</td>
             </tr>`;
-  } else if (duexamresult === true && duexamresultunit === true && duexamresultafter ===false) {
-  dutableexamresulthead = `${reusltheaderall}${universityunitdatetime}`;
-  //result   uint true and after false
+  } else if (
+    duexamresult === true &&
+    duexamresultunit === true &&
+    duexamresultafter === false
+  ) {
+    dutableexamresulthead = `${reusltheaderall}${universityunitdatetime}`;
+    //result   uint true and after false
     dutableexamresult += `            
             <tr>
               <td>${dudata.NameofUnit} </td>
               <td>${dudata.examresultdate.toLocaleDateString("bn-BD", dateBangla)} তারিখে ${dudata.examresulttme} ভর্তি পরীক্ষার ফলাফল প্রকাাশ করা হবে।</td>
             </tr>`;
-  } else if (duexamresult === true && duexamresultunit === true && duexamresultafter ===true) {
-  dutableexamresulthead = `${reusltheaderall}`;
+  } else if (
+    duexamresult === true &&
+    duexamresultunit === true &&
+    duexamresultafter === true
+  ) {
+    dutableexamresulthead = `${reusltheaderall}`;
     dutableexamresult = `            
             <tr>
               <td colspan="2"> পরীক্ষার  ${ADDMISSIONDATA.UNIVERSITYDTA[duid].examrestultafterday.toLocaleString("bn-BD")} দিন পর ভর্তি পরীক্ষার ফলাফল  প্রকাাশ করা হবে।</td>
@@ -935,20 +954,20 @@ if (duNoticePUB === true) {
   dufinalopt =
     untableHTMLHead +
     dutableResult +
-    timetablehead+
-    dutimetable+
+    timetablehead +
+    dutimetable +
     applyfeeheader +
-    applyfeeunithtml+
-    dutablefee +    
-    duadmitheadunit+
-    dutableadmit+
-    duexamheadunit+
-    dutableexam+
-    dutableexmacente+
-    dutableexamresulthead+
-    dutableexamresult+
+    applyfeeunithtml +
+    dutablefee +
+    duadmitheadunit +
+    dutableadmit +
+    duexamheadunit +
+    dutableexam +
+    dutableexmacente +
+    dutableexamresulthead +
+    dutableexamresult +
     tableFooter +
-    duNoticePUBDate+
+    duNoticePUBDate +
     note;
 } else {
   dufinalopt = `${notnoticePUb}`;
@@ -966,40 +985,39 @@ let rutableexmacente = "";
 let rutableexamresulthead = "";
 let rutableexamresult = "";
 
-
-
 RUInfo.forEach(function (rudata) {
-  // * result srction 
+  // * result srction
   rutableResult += `<tr>
       <td>${rudata.NameofUnit}</td>
       <td style="width: 50%;text-align: justify;"> ${rudata.result}</td>
     </tr>  <!-- Result-->`;
   // *fee section
-    rutablefee += `<tr>
+  rutablefee += `<tr>
       <td>${rudata.NameofUnit}</td>
       <td style="width: 50%;"> ${rudata.applyfee.toLocaleString("bn-BD")} (${rudata.applyfeebd}) </td>
     </tr>`;
-    applyfeeunithtml = `${applyfeeunit}`
+  applyfeeunithtml = `${applyfeeunit}`;
   // * admit section
-  let ruadmitdownloruintwis = ADDMISSIONDATA.UNIVERSITYDTA[ruid].admitdnunitwise; //admit true flase
+  let ruadmitdownloruintwis =
+    ADDMISSIONDATA.UNIVERSITYDTA[ruid].admitdnunitwise; //admit true flase
   let ruadmitdownlod = ADDMISSIONDATA.UNIVERSITYDTA[ruid].admitdn;
   // ? admit card section
   if (ruadmitdownlod === true && ruadmitdownloruintwis === false) {
     rutableadmit = `${admitcardheaderall}
       <td colspan="2">সাকল ইউনিটের প্রবেশপত্র ডাউনলোডের আগামী ${ADDMISSIONDATA.UNIVERSITYDTA[ruid].admitDNUnitwisdatestart.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.UNIVERSITYDTA[ruid].admitDNUnitwistimestart} হতে ${ADDMISSIONDATA.UNIVERSITYDTA[ruid].admitDNUnitwisdateend.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.UNIVERSITYDTA[ruid].admitDNUnitwistimeend} পর্যন্ত প্রবেশপত্র সংগ্রহ করা যাবে।</td>
     </tr>`;
-  } 
+  }
   // admit down unit
   else if (ruadmitdownlod === true && ruadmitdownloruintwis === true) {
     // unitwise
-    ruadmithearunit=  `${admitcardheaderall}${universityunitdatetime}`
+    ruadmithearunit = `${admitcardheaderall}${universityunitdatetime}`;
     rutableadmit += `<tr>
       <td>${rudata.NameofUnit}</td>
       <td style="width: 50%;text-align: justify;"> ${rudata.admitdnstart.toLocaleDateString("bn-BD", dateBangla)} ${rudata.admitdnstartTtime} হতে ${rudata.admitdnend.toLocaleDateString("bn-BD", dateBangla)} ${rudata.admitdnendTime} পর্যন্ত প্রবেশপত্র সংগ্রহ করা যাবে। </td>
       
     </tr>`;
   }
-  //* exam section 
+  //* exam section
   let uintwiseExam = ADDMISSIONDATA.UNIVERSITYDTA[ruid].examUnitwise; //admit true flase
   // * False for Unit-wise NO , true for Unit-wise yes
   if (uintwiseExam === false) {
@@ -1008,13 +1026,13 @@ RUInfo.forEach(function (rudata) {
 <td colspan="2">সাকল ইউনিটের ভর্তি  পরীক্ষা আগামী ${ADDMISSIONDATA.UNIVERSITYDTA[ruid].examteststart.toLocaleDateString("bn-BD", dateBangla)} হতে ${ADDMISSIONDATA.UNIVERSITYDTA[ruid].examtestend.toLocaleDateString("bn-BD", dateBangla)} মধ্যে ${ADDMISSIONDATA.UNIVERSITYDTA[ruid].examCenter}  অনুষ্টিত হবে। উক্ত ভর্তি পরীক্ষাটি ${ADDMISSIONDATA.UNIVERSITYDTA[ruid].examtype} প্রশ্নতে অনুষ্টিত হবে।  </td>      
     </tr>`;
   } else if (uintwiseExam === true) {
-    ruexamhearunit=  `${examheaderall}${universityunitdatetime}`
+    ruexamhearunit = `${examheaderall}${universityunitdatetime}`;
     rutableexam += `<tr>
 <td>${rudata.NameofUnit}</td>
       <td style="width: 50%"> ${rudata.examdate.toLocaleDateString("bn-BD", dateBangla)} ${rudata.examtime}।  </td>
       
     </tr>`;
-    rutableexmacente= `<tr>
+    rutableexmacente = `<tr>
               <td>পরীক্ষার কেন্দ্র</td>
               <td>${ADDMISSIONDATA.UNIVERSITYDTA[ruid].examCenter} অনুষ্টিত হবে।</td>
             </tr>
@@ -1027,21 +1045,33 @@ RUInfo.forEach(function (rudata) {
   const ruexamresult = ADDMISSIONDATA.UNIVERSITYDTA[ruid].examresult;
   const ruexamresultunit = ADDMISSIONDATA.UNIVERSITYDTA[ruid].examresultUnitwis;
   const ruexamresultafter = ADDMISSIONDATA.UNIVERSITYDTA[ruid].examrestultafter;
-  if (ruexamresult === true && ruexamresultunit === false && ruexamresultafter ===false) {
+  if (
+    ruexamresult === true &&
+    ruexamresultunit === false &&
+    ruexamresultafter === false
+  ) {
     //result   uint and after false
     rutableexamresult = `${reusltheaderall}
               <td colspan="2">আগামী ${ADDMISSIONDATA.UNIVERSITYDTA[ruid].examresultdate.toLocaleDateString("bn-BD", dateBangla)} তারিখে ${ADDMISSIONDATA.UNIVERSITYDTA[ruid].examresulttme} ভর্তি পরীক্ষার ফলাফল প্রকাাশ করা হবে।</td>
             </tr>`;
-  } else if (ruexamresult === true && ruexamresultunit === true && ruexamresultafter ===false) {
-  rutableexamresulthead = `${reusltheaderall}${universityunitdatetime}`;
-  //result   uint true and after false
+  } else if (
+    ruexamresult === true &&
+    ruexamresultunit === true &&
+    ruexamresultafter === false
+  ) {
+    rutableexamresulthead = `${reusltheaderall}${universityunitdatetime}`;
+    //result   uint true and after false
     rutableexamresult += `            
             <tr>
               <td>${rudata.NameofUnit} </td>
               <td>${rudata.examresultdate.toLocaleDateString("bn-BD", dateBangla)} তারিখে ${rudata.examresulttme} ভর্তি পরীক্ষার ফলাফল প্রকাাশ করা হবে।</td>
             </tr>`;
-  } else if (ruexamresult === true && ruexamresultunit === true && ruexamresultafter ===true) {
-  rutableexamresulthead = `${reusltheaderall}`;
+  } else if (
+    ruexamresult === true &&
+    ruexamresultunit === true &&
+    ruexamresultafter === true
+  ) {
+    rutableexamresulthead = `${reusltheaderall}`;
     rutableexamresult = `            
             <tr>
               <td colspan="2"> পরীক্ষার  ${ADDMISSIONDATA.UNIVERSITYDTA[ruid].examrestultafterday.toLocaleString("bn-BD")} দিন পর ভর্তি পরীক্ষার ফলাফল  প্রকাাশ করা হবে।</td>
@@ -1067,7 +1097,7 @@ const rutimetable = `
     </tr> 
 `;
 
-const ruNoticePUBDate =`<p class="notice_date"> নোটিশ প্রকাশের তারিখ : ${ADDMISSIONDATA.UNIVERSITYDTA[ruid].noticepubdate.toLocaleDateString("bn-BN",dateBangla)} </p>` ;
+const ruNoticePUBDate = `<p class="notice_date"> নোটিশ প্রকাশের তারিখ : ${ADDMISSIONDATA.UNIVERSITYDTA[ruid].noticepubdate.toLocaleDateString("bn-BN", dateBangla)} </p>`;
 // const ruNoticePUBDate = ;
 
 const ruNoticePUB = ADDMISSIONDATA.UNIVERSITYDTA[ruid].noticepub;
@@ -1075,20 +1105,20 @@ if (ruNoticePUB === true) {
   rufinalopt =
     untableHTMLHead +
     rutableResult +
-    timetablehead+
-    rutimetable+
+    timetablehead +
+    rutimetable +
     applyfeeheader +
-    applyfeeunithtml+
-    rutablefee +    
-    ruadmithearunit+
-    rutableadmit+
-    ruexamhearunit+
-    rutableexam+
-    rutableexmacente+
-    rutableexamresulthead+
-    rutableexamresult+
+    applyfeeunithtml +
+    rutablefee +
+    ruadmithearunit +
+    rutableadmit +
+    ruexamhearunit +
+    rutableexam +
+    rutableexmacente +
+    rutableexamresulthead +
+    rutableexamresult +
     tableFooter +
-    ruNoticePUBDate+
+    ruNoticePUBDate +
     note;
 } else {
   rufinalopt = `${notnoticePUb}`;
@@ -1107,37 +1137,38 @@ let jnutableexmacente = "";
 let jnutableexamresulthead = "";
 let jnutableexamresult = "";
 JNUInfo.forEach(function (jnudata) {
-  // * result srction 
+  // * result srction
   jnutableResult += `<tr>
       <td>${jnudata.NameofUnit}</td>
       <td style="width: 50%;text-align: justify;"> ${jnudata.result}</td>
     </tr>  <!-- Result-->`;
   // *fee section
-    jnutablefee += `<tr>
+  jnutablefee += `<tr>
       <td>${jnudata.NameofUnit}</td>
       <td style="width: 50%;"> ${jnudata.applyfee.toLocaleString("bn-BD")} (${jnudata.applyfeebd}) </td>
     </tr>`;
-    applyfeeunithtml = `${applyfeeunit}`
+  applyfeeunithtml = `${applyfeeunit}`;
   // * admit section
-  let jnuadmitdownlojnuintwis = ADDMISSIONDATA.UNIVERSITYDTA[jnuid].admitdnunitwise; //admit true flase
+  let jnuadmitdownlojnuintwis =
+    ADDMISSIONDATA.UNIVERSITYDTA[jnuid].admitdnunitwise; //admit true flase
   let jnuadmitdownlod = ADDMISSIONDATA.UNIVERSITYDTA[jnuid].admitdn;
   // ? admit card section
   if (jnuadmitdownlod === true && jnuadmitdownlojnuintwis === false) {
     jnutableadmit = `${admitcardheaderall}
       <td colspan="2">সাকল ইউনিটের প্রবেশপত্র ডাউনলোডের আগামী ${ADDMISSIONDATA.UNIVERSITYDTA[jnuid].admitDNUnitwisdatestart.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.UNIVERSITYDTA[jnuid].admitDNUnitwistimestart} হতে ${ADDMISSIONDATA.UNIVERSITYDTA[jnuid].admitDNUnitwisdateend.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.UNIVERSITYDTA[jnuid].admitDNUnitwistimeend} পর্যন্ত প্রবেশপত্র সংগ্রহ করা যাবে।</td>
     </tr>`;
-  } 
+  }
   // admit down unit
   else if (jnuadmitdownlod === true && jnuadmitdownlojnuintwis === true) {
     // unitwise
-    jnuadmitheajnunit=  `${admitcardheaderall}${universityunitdatetime}`
+    jnuadmitheajnunit = `${admitcardheaderall}${universityunitdatetime}`;
     jnutableadmit += `<tr>
       <td>${jnudata.NameofUnit}</td>
       <td style="width: 50%;text-align: justify;"> ${jnudata.admitdnstart.toLocaleDateString("bn-BD", dateBangla)} ${jnudata.admitdnstartTtime} হতে ${jnudata.admitdnend.toLocaleDateString("bn-BD", dateBangla)} ${jnudata.admitdnendTime} পর্যন্ত প্রবেশপত্র সংগ্রহ করা যাবে। </td>
       
     </tr>`;
   }
-  //* exam section 
+  //* exam section
   let uintwiseExam = ADDMISSIONDATA.UNIVERSITYDTA[jnuid].examUnitwise; //admit true flase
   // * False for Unit-wise NO , true for Unit-wise yes
   if (uintwiseExam === false) {
@@ -1146,13 +1177,13 @@ JNUInfo.forEach(function (jnudata) {
 <td colspan="2">সাকল ইউনিটের ভর্তি  পরীক্ষা আগামী ${ADDMISSIONDATA.UNIVERSITYDTA[jnuid].examteststart.toLocaleDateString("bn-BD", dateBangla)} হতে ${ADDMISSIONDATA.UNIVERSITYDTA[jnuid].examtestend.toLocaleDateString("bn-BD", dateBangla)} মধ্যে ${ADDMISSIONDATA.UNIVERSITYDTA[jnuid].examCenter}  অনুষ্টিত হবে।এবং উক্ত ভর্তি পরীক্ষাটি ${ADDMISSIONDATA.UNIVERSITYDTA[jnuid].examtype} প্রশ্নতে পরীক্ষা দিতে হবে।   </td>      
     </tr>`;
   } else if (uintwiseExam === true) {
-    jnuexamheajnunit=  `${examheaderall}${universityunitdatetime}`
+    jnuexamheajnunit = `${examheaderall}${universityunitdatetime}`;
     jnutableexam += `<tr>
 <td>${jnudata.NameofUnit}</td>
       <td style="width: 50%"> ${jnudata.examdate.toLocaleDateString("bn-BD", dateBangla)} ${jnudata.examtime}।  </td>
       
     </tr>`;
-    jnutableexmacente= `<tr>
+    jnutableexmacente = `<tr>
               <td>পরীক্ষার কেন্দ্র</td>
               <td>${ADDMISSIONDATA.UNIVERSITYDTA[jnuid].examCenter} অনুষ্টিত হবে।</td>
             </tr>
@@ -1163,23 +1194,37 @@ JNUInfo.forEach(function (jnudata) {
   }
   //* result section ;
   const jnuexamresult = ADDMISSIONDATA.UNIVERSITYDTA[jnuid].examresult;
-  const jnuexamresultunit = ADDMISSIONDATA.UNIVERSITYDTA[jnuid].examresultUnitwis;
-  const jnuexamresultafter = ADDMISSIONDATA.UNIVERSITYDTA[jnuid].examrestultafter;
-  if (jnuexamresult === true && jnuexamresultunit === false && jnuexamresultafter ===false) {
+  const jnuexamresultunit =
+    ADDMISSIONDATA.UNIVERSITYDTA[jnuid].examresultUnitwis;
+  const jnuexamresultafter =
+    ADDMISSIONDATA.UNIVERSITYDTA[jnuid].examrestultafter;
+  if (
+    jnuexamresult === true &&
+    jnuexamresultunit === false &&
+    jnuexamresultafter === false
+  ) {
     //result   uint and after false
     jnutableexamresult = `${reusltheaderall}
               <td colspan="2">আগামী ${ADDMISSIONDATA.UNIVERSITYDTA[jnuid].examresultdate.toLocaleDateString("bn-BD", dateBangla)} তারিখে ${ADDMISSIONDATA.UNIVERSITYDTA[jnuid].examresulttme} ভর্তি পরীক্ষার ফলাফল প্রকাাশ করা হবে।</td>
             </tr>`;
-  } else if (jnuexamresult === true && jnuexamresultunit === true && jnuexamresultafter ===false) {
-  jnutableexamresulthead = `${reusltheaderall}${universityunitdatetime}`;
-  //result   uint true and after false
+  } else if (
+    jnuexamresult === true &&
+    jnuexamresultunit === true &&
+    jnuexamresultafter === false
+  ) {
+    jnutableexamresulthead = `${reusltheaderall}${universityunitdatetime}`;
+    //result   uint true and after false
     jnutableexamresult += `            
             <tr>
               <td>${jnudata.NameofUnit} </td>
               <td>${jnudata.examresultdate.toLocaleDateString("bn-BD", dateBangla)} তারিখে ${jnudata.examresulttme} ভর্তি পরীক্ষার ফলাফল প্রকাাশ করা হবে।</td>
             </tr>`;
-  } else if (jnuexamresult === true && jnuexamresultunit === true && jnuexamresultafter ===true) {
-  jnutableexamresulthead = `${reusltheaderall}`;
+  } else if (
+    jnuexamresult === true &&
+    jnuexamresultunit === true &&
+    jnuexamresultafter === true
+  ) {
+    jnutableexamresulthead = `${reusltheaderall}`;
     jnutableexamresult = `            
             <tr>
               <td colspan="2"> পরীক্ষার  ${ADDMISSIONDATA.UNIVERSITYDTA[jnuid].examrestultafterday.toLocaleString("bn-BD")} দিন পর ভর্তি পরীক্ষার ফলাফল  প্রকাাশ করা হবে।</td>
@@ -1204,27 +1249,27 @@ const jnutimetable = `
       <td style="width: 50%"> ${ADDMISSIONDATA.UNIVERSITYDTA[jnuid].datecount}।</td>
     </tr> 
 `;
-const jnunoticepubdate = `<p class="notice_date"> নোটিশ প্রকাশের তারিখ : ${ADDMISSIONDATA.UNIVERSITYDTA[jnuid].noticepubdate.toLocaleDateString("bn-BN",dateBangla)} </p>`;
+const jnunoticepubdate = `<p class="notice_date"> নোটিশ প্রকাশের তারিখ : ${ADDMISSIONDATA.UNIVERSITYDTA[jnuid].noticepubdate.toLocaleDateString("bn-BN", dateBangla)} </p>`;
 
 const jnuNoticePUB = ADDMISSIONDATA.UNIVERSITYDTA[jnuid].noticepub;
 if (jnuNoticePUB === true) {
   jnufinalopt =
     untableHTMLHead +
     jnutableResult +
-    timetablehead+
-    jnutimetable+
+    timetablehead +
+    jnutimetable +
     applyfeeheader +
-    applyfeeunithtml+
-    jnutablefee +    
-    jnuadmitheajnunit+
-    jnutableadmit+
-    jnuexamheajnunit+
-    jnutableexam+
-    jnutableexmacente+
-    jnutableexamresulthead+
-    jnutableexamresult+
+    applyfeeunithtml +
+    jnutablefee +
+    jnuadmitheajnunit +
+    jnutableadmit +
+    jnuexamheajnunit +
+    jnutableexam +
+    jnutableexmacente +
+    jnutableexamresulthead +
+    jnutableexamresult +
     tableFooter +
-    jnunoticepubdate+
+    jnunoticepubdate +
     note;
 } else {
   jnufinalopt = `${notnoticePUb}`;
@@ -1242,40 +1287,39 @@ let gsttableexmacente = "";
 let gsttableexamresulthead = "";
 let gsttableexamresult = "";
 
-
-
 GSTInfo.forEach(function (gstdata) {
-  // * result srction 
+  // * result srction
   gsttableResult += `<tr>
       <td>${gstdata.NameofUnit}</td>
       <td style="width: 50%;text-align: justify;"> ${gstdata.result}</td>
     </tr>  <!-- Result-->`;
   // *fee section
-    gsttablefee += `<tr>
+  gsttablefee += `<tr>
       <td>${gstdata.NameofUnit}</td>
       <td style="width: 50%;"> ${gstdata.applyfee.toLocaleString("bn-BD")} (${gstdata.applyfeebd}) </td>
     </tr>`;
-    applyfeeunithtml = `${applyfeeunit}`
+  applyfeeunithtml = `${applyfeeunit}`;
   // * admit section
-  let gstadmitdownlogstintwis = ADDMISSIONDATA.UNIVERSITYDTA[gstid].admitdnunitwise; //admit true flase
+  let gstadmitdownlogstintwis =
+    ADDMISSIONDATA.UNIVERSITYDTA[gstid].admitdnunitwise; //admit true flase
   let gstadmitdownlod = ADDMISSIONDATA.UNIVERSITYDTA[gstid].admitdn;
   // ? admit card section
   if (gstadmitdownlod === true && gstadmitdownlogstintwis === false) {
     gsttableadmit = `${admitcardheaderall}
       <td colspan="2">সাকল ইউনিটের প্রবেশপত্র ডাউনলোডের আগামী ${ADDMISSIONDATA.UNIVERSITYDTA[gstid].admitDNUnitwisdatestart.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.UNIVERSITYDTA[gstid].admitDNUnitwistimestart} হতে ${ADDMISSIONDATA.UNIVERSITYDTA[gstid].admitDNUnitwisdateend.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.UNIVERSITYDTA[gstid].admitDNUnitwistimeend} পর্যন্ত প্রবেশপত্র সংগ্রহ করা যাবে।</td>
     </tr>`;
-  } 
+  }
   // admit down unit
   else if (gstadmitdownlod === true && gstadmitdownlogstintwis === true) {
     // unitwise
-    gstadmitheagstnit=  `${admitcardheaderall}${universityunitdatetime}`
+    gstadmitheagstnit = `${admitcardheaderall}${universityunitdatetime}`;
     gsttableadmit += `<tr>
       <td>${gstdata.NameofUnit}</td>
       <td style="width: 50%;text-align: justify;"> ${gstdata.admitdnstart.toLocaleDateString("bn-BD", dateBangla)} ${gstdata.admitdnstartTtime} হতে ${gstdata.admitdnend.toLocaleDateString("bn-BD", dateBangla)} ${gstdata.admitdnendTime} পর্যন্ত প্রবেশপত্র সংগ্রহ করা যাবে। </td>
       
     </tr>`;
   }
-  //* exam section 
+  //* exam section
   let uintwiseExam = ADDMISSIONDATA.UNIVERSITYDTA[gstid].examUnitwise; //admit true flase
   // * False for Unit-wise NO , true for Unit-wise yes
   if (uintwiseExam === false) {
@@ -1284,13 +1328,13 @@ GSTInfo.forEach(function (gstdata) {
 <td colspan="2">সাকল ইউনিটের ভর্তি  পরীক্ষা আগামী ${ADDMISSIONDATA.UNIVERSITYDTA[gstid].examteststart.toLocaleDateString("bn-BD", dateBangla)} হতে ${ADDMISSIONDATA.UNIVERSITYDTA[gstid].examtestend.toLocaleDateString("bn-BD", dateBangla)} মধ্যে ${ADDMISSIONDATA.UNIVERSITYDTA[gstid].examCenter}  অনুষ্টিত হবে। ${ADDMISSIONDATA.UNIVERSITYDTA[gstid].examtype}  </td>      
     </tr>`;
   } else if (uintwiseExam === true) {
-    gstexamheagstnit=  `${examheaderall}${universityunitdatetime}`
+    gstexamheagstnit = `${examheaderall}${universityunitdatetime}`;
     gsttableexam += `<tr>
 <td>${gstdata.NameofUnit}</td>
       <td style="width: 50%"> ${gstdata.examdate.toLocaleDateString("bn-BD", dateBangla)} ${gstdata.examtime}।  </td>
       
     </tr>`;
-    gsttableexmacente= `<tr>
+    gsttableexmacente = `<tr>
               <td>পরীক্ষার কেন্দ্র</td>
               <td>${ADDMISSIONDATA.UNIVERSITYDTA[gstid].examCenter}।</td>
             </tr>
@@ -1301,23 +1345,37 @@ GSTInfo.forEach(function (gstdata) {
   }
   //* result section ;
   const gstexamresult = ADDMISSIONDATA.UNIVERSITYDTA[gstid].examresult;
-  const gstexamresultunit = ADDMISSIONDATA.UNIVERSITYDTA[gstid].examresultUnitwis;
-  const gstexamresultafter = ADDMISSIONDATA.UNIVERSITYDTA[gstid].examrestultafter;
-  if (gstexamresult === true && gstexamresultunit === false && gstexamresultafter ===false) {
+  const gstexamresultunit =
+    ADDMISSIONDATA.UNIVERSITYDTA[gstid].examresultUnitwis;
+  const gstexamresultafter =
+    ADDMISSIONDATA.UNIVERSITYDTA[gstid].examrestultafter;
+  if (
+    gstexamresult === true &&
+    gstexamresultunit === false &&
+    gstexamresultafter === false
+  ) {
     //result   uint and after false
     gsttableexamresult = `${reusltheaderall}
               <td colspan="2">আগামী ${ADDMISSIONDATA.UNIVERSITYDTA[gstid].examresultdate.toLocaleDateString("bn-BD", dateBangla)} তারিখে ${ADDMISSIONDATA.UNIVERSITYDTA[gstid].examresulttme} ভর্তি পরীক্ষার ফলাফল প্রকাাশ করা হবে।</td>
             </tr>`;
-  } else if (gstexamresult === true && gstexamresultunit === true && gstexamresultafter ===false) {
-  gsttableexamresulthead = `${reusltheaderall}${universityunitdatetime}`;
-  //result   uint true and after false
+  } else if (
+    gstexamresult === true &&
+    gstexamresultunit === true &&
+    gstexamresultafter === false
+  ) {
+    gsttableexamresulthead = `${reusltheaderall}${universityunitdatetime}`;
+    //result   uint true and after false
     gsttableexamresult += `            
             <tr>
               <td>${gstdata.NameofUnit} </td>
               <td>${gstdata.examresultdate.toLocaleDateString("bn-BD", dateBangla)} তারিখে ${gstdata.examresulttme} ভর্তি পরীক্ষার ফলাফল প্রকাাশ করা হবে।</td>
             </tr>`;
-  } else if (gstexamresult === true && gstexamresultunit === true && gstexamresultafter ===true) {
-  gsttableexamresulthead = `${reusltheaderall}`;
+  } else if (
+    gstexamresult === true &&
+    gstexamresultunit === true &&
+    gstexamresultafter === true
+  ) {
+    gsttableexamresulthead = `${reusltheaderall}`;
     gsttableexamresult = `            
             <tr>
               <td colspan="2"> পরীক্ষার  ${ADDMISSIONDATA.UNIVERSITYDTA[gstid].examrestultafterday.toLocaleString("bn-BD")} দিন পর ভর্তি পরীক্ষার ফলাফল  প্রকাাশ করা হবে।</td>
@@ -1342,8 +1400,7 @@ const gsttimetable = `
       <td style="width: 50%"> ${ADDMISSIONDATA.UNIVERSITYDTA[gstid].datecount}।</td>
     </tr> 
 `;
-const gstNoticePUBDate = `<p class="notice_date"> নোটিশ প্রকাশের তারিখ : ${ADDMISSIONDATA.UNIVERSITYDTA[gstid].noticepubdate.toLocaleDateString("bn-BN",dateBangla)} </p>`
-
+const gstNoticePUBDate = `<p class="notice_date"> নোটিশ প্রকাশের তারিখ : ${ADDMISSIONDATA.UNIVERSITYDTA[gstid].noticepubdate.toLocaleDateString("bn-BN", dateBangla)} </p>`;
 
 // ADDMISSIONDATA.UNIVERSITYDTA[gstid].noticepubdate.toLocaleDateString("bn-BD", dateBangla)
 
@@ -1352,20 +1409,20 @@ if (gstNoticePUB === true) {
   gstfinalopt =
     untableHTMLHead +
     gsttableResult +
-    timetablehead+
-    gsttimetable+
+    timetablehead +
+    gsttimetable +
     applyfeeheader +
-    applyfeeunithtml+
-    gsttablefee +    
-    gstadmitheagstnit+
-    gsttableadmit+
-    gstexamheagstnit+
-    gsttableexam+
-    gsttableexmacente+
-    gsttableexamresulthead+
-    gsttableexamresult+
+    applyfeeunithtml +
+    gsttablefee +
+    gstadmitheagstnit +
+    gsttableadmit +
+    gstexamheagstnit +
+    gsttableexam +
+    gsttableexmacente +
+    gsttableexamresulthead +
+    gsttableexamresult +
     tableFooter +
-    gstNoticePUBDate+
+    gstNoticePUBDate +
     note;
 } else {
   gstfinalopt = `${notnoticePUb}`;
@@ -1383,40 +1440,39 @@ let jutableexmacente = "";
 let jutableexamresulthead = "";
 let jutableexamresult = "";
 
-
-
 JUInfo.forEach(function (judata) {
-  // * result srction 
+  // * result srction
   jutableResult += `<tr>
       <td>${judata.NameofUnit}</td>
       <td style="width: 50%;text-align: justify;"> ${judata.result}</td>
     </tr>  <!-- Result-->`;
   // *fee section
-    jutablefee += `<tr>
+  jutablefee += `<tr>
       <td>${judata.NameofUnit}</td>
       <td style="width: 50%;"> ${judata.applyfee.toLocaleString("bn-BD")} (${judata.applyfeebd}) </td>
     </tr>`;
-    applyfeeunithtml = `${applyfeeunit}`
+  applyfeeunithtml = `${applyfeeunit}`;
   // * admit section
-  let juadmitdownlojuintwis = ADDMISSIONDATA.UNIVERSITYDTA[juid].admitdnunitwise; //admit true flase
+  let juadmitdownlojuintwis =
+    ADDMISSIONDATA.UNIVERSITYDTA[juid].admitdnunitwise; //admit true flase
   let juadmitdownlod = ADDMISSIONDATA.UNIVERSITYDTA[juid].admitdn;
   // ? admit card section
   if (juadmitdownlod === true && juadmitdownlojuintwis === false) {
     jutableadmit = `${admitcardheaderall}
       <td colspan="2">সাকল ইউনিটের প্রবেশপত্র ডাউনলোডের আগামী ${ADDMISSIONDATA.UNIVERSITYDTA[juid].admitDNUnitwisdatestart.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.UNIVERSITYDTA[juid].admitDNUnitwistimestart} হতে ${ADDMISSIONDATA.UNIVERSITYDTA[juid].admitDNUnitwisdateend.toLocaleDateString("bn-BD", dateBangla)} ${ADDMISSIONDATA.UNIVERSITYDTA[juid].admitDNUnitwistimeend} পর্যন্ত প্রবেশপত্র সংগ্রহ করা যাবে।</td>
     </tr>`;
-  } 
+  }
   // admit down unit
   else if (juadmitdownlod === true && juadmitdownlojuintwis === true) {
     // unitwise
-    juadmitheajunit=  `${admitcardheaderall}${universityunitdatetime}`
+    juadmitheajunit = `${admitcardheaderall}${universityunitdatetime}`;
     jutableadmit += `<tr>
       <td>${judata.NameofUnit}</td>
       <td style="width: 50%;text-align: justify;"> ${judata.admitdnstart.toLocaleDateString("bn-BD", dateBangla)} ${judata.admitdnstartTtime} হতে ${judata.admitdnend.toLocaleDateString("bn-BD", dateBangla)} ${judata.admitdnendTime} পর্যন্ত প্রবেশপত্র সংগ্রহ করা যাবে। </td>
       
     </tr>`;
   }
-  //* exam section 
+  //* exam section
   let uintwiseExam = ADDMISSIONDATA.UNIVERSITYDTA[juid].examUnitwise; //admit true flase
   // * False for Unit-wise NO , true for Unit-wise yes
   if (uintwiseExam === false) {
@@ -1425,13 +1481,13 @@ JUInfo.forEach(function (judata) {
 <td colspan="2">সাকল ইউনিটের ভর্তি  পরীক্ষা আগামী ${ADDMISSIONDATA.UNIVERSITYDTA[juid].examteststart.toLocaleDateString("bn-BD", dateBangla)} হতে ${ADDMISSIONDATA.UNIVERSITYDTA[juid].examtestend.toLocaleDateString("bn-BD", dateBangla)} মধ্যে ${ADDMISSIONDATA.UNIVERSITYDTA[juid].examCenter}  অনুষ্টিত হবে। উক্ত ভর্তি পরীক্ষাটি ${ADDMISSIONDATA.UNIVERSITYDTA[juid].examtype} প্রশ্নতে অনুষ্টিত হবে।  </td>      
     </tr>`;
   } else if (uintwiseExam === true) {
-    juexamheajunit=  `${examheaderall}${universityunitdatetime}`
+    juexamheajunit = `${examheaderall}${universityunitdatetime}`;
     jutableexam += `<tr>
 <td>${judata.NameofUnit}</td>
       <td style="width: 50%"> ${judata.examdate.toLocaleDateString("bn-BD", dateBangla)} ${judata.examtime}।  </td>
       
     </tr>`;
-    jutableexmacente= `
+    jutableexmacente = `
     <tr>
               <td>পরীক্ষার কেন্দ্র</td>
               <td>${ADDMISSIONDATA.UNIVERSITYDTA[juid].examCenter} অনুষ্টিত হবে।</td>
@@ -1446,21 +1502,33 @@ JUInfo.forEach(function (judata) {
   const juexamresult = ADDMISSIONDATA.UNIVERSITYDTA[juid].examresult;
   const juexamresultunit = ADDMISSIONDATA.UNIVERSITYDTA[juid].examresultUnitwis;
   const juexamresultafter = ADDMISSIONDATA.UNIVERSITYDTA[juid].examrestultafter;
-  if (juexamresult === true && juexamresultunit === false && juexamresultafter ===false) {
+  if (
+    juexamresult === true &&
+    juexamresultunit === false &&
+    juexamresultafter === false
+  ) {
     //result   uint and after false
     jutableexamresult = `${reusltheaderall}
               <td colspan="2">আগামী ${ADDMISSIONDATA.UNIVERSITYDTA[juid].examresultdate.toLocaleDateString("bn-BD", dateBangla)} তারিখে ${ADDMISSIONDATA.UNIVERSITYDTA[juid].examresulttme} ভর্তি পরীক্ষার ফলাফল প্রকাাশ করা হবে।</td>
             </tr>`;
-  } else if (juexamresult === true && juexamresultunit === true && juexamresultafter ===false) {
-  jutableexamresulthead = `${reusltheaderall}${universityunitdatetime}`;
-  //result   uint true and after false
+  } else if (
+    juexamresult === true &&
+    juexamresultunit === true &&
+    juexamresultafter === false
+  ) {
+    jutableexamresulthead = `${reusltheaderall}${universityunitdatetime}`;
+    //result   uint true and after false
     jutableexamresult += `            
             <tr>
               <td>${judata.NameofUnit} </td>
               <td>${judata.examresultdate.toLocaleDateString("bn-BD", dateBangla)} তারিখে ${judata.examresulttme} ভর্তি পরীক্ষার ফলাফল প্রকাাশ করা হবে।</td>
             </tr>`;
-  } else if (juexamresult === true && juexamresultunit === true && juexamresultafter ===true) {
-  jutableexamresulthead = `${reusltheaderall}`;
+  } else if (
+    juexamresult === true &&
+    juexamresultunit === true &&
+    juexamresultafter === true
+  ) {
+    jutableexamresulthead = `${reusltheaderall}`;
     jutableexamresult = `            
             <tr>
               <td colspan="2"> পরীক্ষার  ${ADDMISSIONDATA.UNIVERSITYDTA[juid].examrestultafterday.toLocaleString("bn-BD")} দিন পর ভর্তি পরীক্ষার ফলাফল  প্রকাাশ করা হবে।</td>
@@ -1485,26 +1553,26 @@ const jutimetable = `
       <td style="width: 50%"> ${ADDMISSIONDATA.UNIVERSITYDTA[juid].datecount}।</td>
     </tr> 
 `;
-const junoticepubdate = `<p class="notice_date"> নোটিশ প্রকাশের তারিখ : ${ADDMISSIONDATA.UNIVERSITYDTA[juid].noticepubdate.toLocaleDateString("bn-BN",dateBangla)} </p>`
+const junoticepubdate = `<p class="notice_date"> নোটিশ প্রকাশের তারিখ : ${ADDMISSIONDATA.UNIVERSITYDTA[juid].noticepubdate.toLocaleDateString("bn-BN", dateBangla)} </p>`;
 const juNoticePUB = ADDMISSIONDATA.UNIVERSITYDTA[juid].noticepub;
 if (juNoticePUB === true) {
   jufinalopt =
     untableHTMLHead +
     jutableResult +
-    timetablehead+
-    jutimetable+
+    timetablehead +
+    jutimetable +
     applyfeeheader +
-    applyfeeunithtml+
-    jutablefee +    
-    juadmitheajunit+
-    jutableadmit+
-    juexamheajunit+
-    jutableexam+
-    jutableexmacente+
-    jutableexamresulthead+
-    jutableexamresult+
+    applyfeeunithtml +
+    jutablefee +
+    juadmitheajunit +
+    jutableadmit +
+    juexamheajunit +
+    jutableexam +
+    jutableexmacente +
+    jutableexamresulthead +
+    jutableexamresult +
     tableFooter +
-    junoticepubdate+
+    junoticepubdate +
     note;
 } else {
   jufinalopt = `${notnoticePUb}`;

@@ -19,9 +19,9 @@ a{
 #footer{
   /* display: none !important; */
 }
-#all_ju_output,
-#du_output{
-  /* display: block !important; */
+#all_xi_output,
+#xi_output{
+  display: block !important;
   
 }
 
@@ -345,6 +345,7 @@ nav#nav {
   margin-top: 20px;
   cursor: pointer;
 }
+#input_due,
 #info {
     background: #e7eaea;
     padding: 20px 0;

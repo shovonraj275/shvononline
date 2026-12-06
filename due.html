@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Due Account</title>
+  <link rel="shortcut icon" href="./src/img/So-removebg-preview.png" type="image/x-icon" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    .btn_s {
+      background: #04f4ec;
+      border: 0;
+      width: 95%;
+      padding: 10px 16px;
+      margin-top: 20px;
+
+    }
+  </style>
+
+  <link rel="stylesheet" href="./src/css/style.css" />
+</head>
+
+<body>
+  hi
+  <input type="text" name="" id="">
+
+  <section id="input_due">
+    <div class="grid">
+      <div class="grid_content">
+        আপনার পাওনাদারের বর্তমান বাকি পরিমাণঃ <br />
+        <input type="number" id="previousdue" />
+      </div>
+      <div class="grid_content">
+        আপনার পাওনাদারের আজকের বাকি পরিমাণঃ <br />
+        <input type="number" id="todadydue" />
+      </div>
+      <div class="grid_content">
+        আপনার পাওনাদারের আজকের জমার পরিমাণঃ <br />
+        <input type="number" id="todadyCollection" />
+      </div>
+      <div class="grid_content">
+        <button class="Grid_content_Btn" onclick="bkassskk()">
+          Calculation
+        </button>
+      </div>
+    </div>
+  </section>
+  <div id="hemout2"></div>
+
+  <!-- <a href="https://wa.me/+8801717171044" target="_blank">
+    Send via WhatsApp
+  </a> -->
+  <!-- <input type="text" id="phone" placeholder="8801700000000">
+  <input type="text" id="msg" placeholder="Type your message">
+  <button onclick="sendWhatsApp()">Forward to WhatsApp</button>
+
+  <script>
+    function sendWhatsApp() {
+      var phone = document.getElementById("phone").value;
+      var text = encodeURIComponent(document.getElementById("msg").value);
+      window.open("https://wa.me/" + phone + "?text=" + text, "_blank");
+    }
+  </script> -->
+
+  <button id="copy-btn" class="btn_s">Copy Text</button>
+  <button id="share-btn" class="btn_s">Share</button>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+  <script src="./src/js/function.js"></script>
+  <script src="./src/js/bangla.js"></script>
+  <script src="./src/js/info.js"></script>
+  <!-- <script src="./src/js/main.js"></script> -->
+
+  <script>
+    console.log("dddd")
+    function bkassskk() {
+      let previousduedom = document.getElementById("previousdue").value;
+      let previousduedomNUM = Number(previousduedom)
+      let todadyduedom = document.getElementById("todadydue").value
+      let todadyduedomNUM = Number(todadyduedom);
+      let todadyCollectiondom = document.getElementById("todadyCollection").value;
+      let todadyCollectiondomNUM = Number(todadyCollectiondom)
+      console.log(previousduedom.toLocaleString("bn-BD"))
+      console.log(BanglaNumber(todadyduedom))
+
+      if (previousduedom > 0 && todadyduedom <= 0 && todadyCollectiondom <= 0) {
+        dueoutput = `আপনার বাকি &#x09F3; ${BanglaNumber(previousduedom)} (${BanglaWordstaka(previousduedomNUM)})  দয়া করে বকেয়া হিসাবটি পরিশোধ করুন। <br>
+   শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ।<br> প্রয়োজনে: 01728284243
+`
+      }
+      else if (previousduedom >= 0 && todadyduedom <= 0 && todadyCollectiondom >= 0) {
+
+        let toteldue = previousduedomNUM - todadyCollectiondomNUM;
+        dueoutput = `পূর্বের বাকি &#x09F3; ${BanglaNumber(previousduedom)}টাকা <br>
+আজকের জমা &#x09F3; ${BanglaNumber(todadyCollectiondom)} টাকা<br>
+মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
+কথায়: ${BanglaWordstaka(toteldue)} <br> আপনার বকেয়া হিসাবটি পরিশেধ করার জন্য শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। <br> প্রয়োজনে: 01728284243 ‌`;
+
+      }
+      else if (previousduedom <= 0 && todadyduedom >= 0 && todadyCollectiondom <= 0) {
+
+        let toteldue = todadyduedomNUM;
+        dueoutput = `আজকের বাকি &#x09F3; ${BanglaNumber(todadyduedom)} টাকা<br>
+মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
+কথায়: ${BanglaWordstaka(toteldue)} <br>দয়া করে বকেয়া হিসাবটি পরিশোধ করুন।  শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। <br> প্রয়োজনে: 01728284243`;
+
+      }
+      else if (previousduedom >= 0 && todadyduedom >= 0 && todadyCollectiondom <= 0) {
+        let toteldue = previousduedomNUM + todadyduedomNUM;
+        dueoutput = `পূর্বের বাকি &#x09F3; ${BanglaNumber(previousduedom)}টাকা <br>
+আজকের বাকি &#x09F3; ${BanglaNumber(todadyduedom)} টাকা<br>
+মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
+কথায়: ${BanglaWordstaka(toteldue)} <br>শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ।<br> প্রয়োজনে: 01728284243
+`;
+
+      }
+      else if (previousduedom >= 0 && todadyduedom >= 0 && todadyCollectiondom >= 0) {
+
+        let toteldue = previousduedomNUM + todadyduedomNUM - todadyCollectiondomNUM;
+        dueoutput = `পূর্বের বাকি &#x09F3; ${BanglaNumber(previousduedom)}টাকা <br>
+আজকের বাকি &#x09F3; ${BanglaNumber(todadyduedom)} টাকা<br>
+আজকের জমা &#x09F3; ${BanglaNumber(todadyCollectiondom)} টাকা<br>
+মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
+কথায়: ${BanglaWordstaka(toteldue)} <br>আপনার বকেয়া হিসাবটি পরিশেধ করার জন্য  শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। <br> প্রয়োজনে: 01728284243`;
+
+      }
+
+      else {
+        dueoutput`সঠিক তথ্য দিন`;
+      }
+      document.getElementById("hemout2").innerHTML = dueoutput;
+    }
+    //কেনা ৭০০
+    //পরিশোধ ১,৭০০
+    ;
+
+    const targetDiv = document.getElementById('hemout2');
+    const copyBtn = document.getElementById('copy-btn');
+    const shareBtn = document.getElementById('share-btn');
+
+    // Copy button functionality
+    copyBtn.addEventListener('click', async () => {
+      const text = targetDiv.innerText.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => (copyBtn.textContent = originalText), 2000);
+      } catch (err) {
+        console.error('Failed to copy:', err);
+      }
+    });
+
+    // Share button functionality
+    shareBtn.addEventListener('click', async () => {
+      const text = targetDiv.innerText.trim();
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: document.title,
+            text: text,
+            url: window.location.href // Optional: remove if you only want to share the div text
+          });
+        } catch (err) {
+          if (err.name !== 'AbortError') console.error('Share failed:', err);
+        }
+      } else {
+        // Fallback for desktop browsers that don't support navigator.share
+        copyBtn.click();
+        alert('Native sharing is not supported here—text copied to clipboard instead!');
+      }
+    });
+  </script>
+
+</body>
+
+</html>
