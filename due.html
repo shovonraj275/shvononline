@@ -65,7 +65,7 @@
     }
   </script> -->
 
-  <button id="copy-btn" class="btn_s">Copy Text</button>
+  <button id="copy-btn" class="btn_s">Copy Text  <i class="fa fa-copy"></i></button>
   <button id="share-btn" class="btn_s">Share</button>
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
@@ -76,6 +76,7 @@
 
   <script>
     console.log("dddd")
+
     function bkassskk() {
       let previousduedom = document.getElementById("previousdue").value;
       let previousduedomNUM = Number(previousduedom)
@@ -88,48 +89,58 @@
 
       if (previousduedom > 0 && todadyduedom <= 0 && todadyCollectiondom <= 0) {
         dueoutput = `আপনার বাকি &#x09F3; ${BanglaNumber(previousduedom)} (${BanglaWordstaka(previousduedomNUM)})  দয়া করে বকেয়া হিসাবটি পরিশোধ করুন। <br>
-   শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ।<br> প্রয়োজনে: 01728284243
+        শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ।<br> প্রয়োজনে: 01728284243
 `
-      }
-      else if (previousduedom >= 0 && todadyduedom <= 0 && todadyCollectiondom >= 0) {
-
+      } else if (previousduedom >= 0 && todadyduedom <= 0 && todadyCollectiondom >= 0) {
+//?! joma o bakai
         let toteldue = previousduedomNUM - todadyCollectiondomNUM;
-        dueoutput = `পূর্বের বাকি &#x09F3; ${BanglaNumber(previousduedom)}টাকা <br>
-আজকের জমা &#x09F3; ${BanglaNumber(todadyCollectiondom)} টাকা<br>
-মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
-কথায়: ${BanglaWordstaka(toteldue)} <br> আপনার বকেয়া হিসাবটি পরিশেধ করার জন্য শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। <br> প্রয়োজনে: 01728284243 ‌`;
+        dueoutput =`পূর্বের বাকি &#x09F3; ${BanglaNumber(previousduedom)}টাকা <br>
+                      আজকের জমা &#x09F3; ${BanglaNumber(todadyCollectiondom)} টাকা<br>
+                      মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
+                      কথায়: ${BanglaWordstaka(toteldue)} <br> আপনার বকেয়া হিসাবটি পরিশেধ করার জন্য শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। <br> প্রয়োজনে: 01728284243  `;
+      } else if (previousduedom <= 0 && todadyduedom >= 0 && todadyCollectiondom >= 0) {
+//?! joma o bakai
+        let toteldue = todadyduedomNUM - todadyCollectiondomNUM;
+        dueoutput =` আজকের বাকি &#x09F3; ${BanglaNumber(todadyduedom)} টাকা <br>
+                      আজকের জমা &#x09F3; ${BanglaNumber(todadyCollectiondom)} টাকা<br>
+                      মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
+                      কথায়: ${BanglaWordstaka(toteldue)} 
+                      <br> আপনার বকেয়া হিসাবটি সমন্বয় করা হলো। 
+                      <br> শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। 
+                      <br> প্রয়োজনে: 01728284243  `;
 
-      }
-      else if (previousduedom <= 0 && todadyduedom >= 0 && todadyCollectiondom <= 0) {
-
+      } else if (previousduedom <= 0 && todadyduedom >= 0 && todadyCollectiondom <= 0) {
+//only due
         let toteldue = todadyduedomNUM;
-        dueoutput = `আজকের বাকি &#x09F3; ${BanglaNumber(todadyduedom)} টাকা<br>
-মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
-কথায়: ${BanglaWordstaka(toteldue)} <br>দয়া করে বকেয়া হিসাবটি পরিশোধ করুন।  শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। <br> প্রয়োজনে: 01728284243`;
+        dueoutput =
+          `আজকের বাকি &#x09F3; ${BanglaNumber(todadyduedom)} টাকা<br>
+        মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>3
+        কথায়: ${BanglaWordstaka(toteldue)} <br>দয়া করে বকেয়া হিসাবটি পরিশোধ করুন। শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। <br> প্রয়োজনে: 01728284243`;
 
-      }
-      else if (previousduedom >= 0 && todadyduedom >= 0 && todadyCollectiondom <= 0) {
+      } else if (previousduedom >= 0 && todadyduedom >= 0 && todadyCollectiondom <= 0) {
         let toteldue = previousduedomNUM + todadyduedomNUM;
+        // privous due & today due
         dueoutput = `পূর্বের বাকি &#x09F3; ${BanglaNumber(previousduedom)}টাকা <br>
-আজকের বাকি &#x09F3; ${BanglaNumber(todadyduedom)} টাকা<br>
-মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
-কথায়: ${BanglaWordstaka(toteldue)} <br>শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ।<br> প্রয়োজনে: 01728284243
+        আজকের বাকি &#x09F3; ${BanglaNumber(todadyduedom)} টাকা<br>
+        মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
+        কথায়: ${BanglaWordstaka(toteldue)}<br>দয়া করে বকেয়া হিসাবটি পরিশোধ করুন।  <br>শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ।<br> প্রয়োজনে: 01728284243
 `;
 
-      }
-      else if (previousduedom >= 0 && todadyduedom >= 0 && todadyCollectiondom >= 0) {
-
+      } else if (previousduedom >= 0 && todadyduedom >= 0 && todadyCollectiondom >= 0) {
+// prrevious  today due and collication
         let toteldue = previousduedomNUM + todadyduedomNUM - todadyCollectiondomNUM;
-        dueoutput = `পূর্বের বাকি &#x09F3; ${BanglaNumber(previousduedom)}টাকা <br>
-আজকের বাকি &#x09F3; ${BanglaNumber(todadyduedom)} টাকা<br>
-আজকের জমা &#x09F3; ${BanglaNumber(todadyCollectiondom)} টাকা<br>
-মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
-কথায়: ${BanglaWordstaka(toteldue)} <br>আপনার বকেয়া হিসাবটি পরিশেধ করার জন্য  শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। <br> প্রয়োজনে: 01728284243`;
+        dueoutput =
+          `পূর্বের বাকি &#x09F3; ${BanglaNumber(previousduedom)}টাকা <br>
+          আজকের বাকি &#x09F3; ${BanglaNumber(todadyduedom)} টাকা<br>
+          আজকের জমা &#x09F3; ${BanglaNumber(todadyCollectiondom)} টাকা<br>
+          মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
+          কথায়: ${BanglaWordstaka(toteldue)} <br>
+          আপনার বকেয়া হিসাবটি সমন্বয় করা হলো। <br>
+          শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। 
+          <br> প্রয়োজনে: 01728284243`;
 
-      }
-
-      else {
-        dueoutput`সঠিক তথ্য দিন`;
+      } else {
+        dueoutput `সঠি ক তথ্য দিন`;
       }
       document.getElementById("hemout2").innerHTML = dueoutput;
     }
@@ -147,7 +158,7 @@
       try {
         await navigator.clipboard.writeText(text);
         const originalText = copyBtn.textContent;
-        copyBtn.textContent = 'Copied!';
+        copyBtn.textContent = 'Copied! ';
         setTimeout(() => (copyBtn.textContent = originalText), 2000);
       } catch (err) {
         console.error('Failed to copy:', err);
@@ -162,7 +173,7 @@
           await navigator.share({
             title: document.title,
             text: text,
-            url: window.location.href // Optional: remove if you only want to share the div text
+            // url: window.location.href // Optional: remove if you only want to share the div text
           });
         } catch (err) {
           if (err.name !== 'AbortError') console.error('Share failed:', err);
