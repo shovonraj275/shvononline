@@ -98,6 +98,14 @@
                       আজকের জমা &#x09F3; ${BanglaNumber(todadyCollectiondom)} টাকা<br>
                       মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
                       কথায়: ${BanglaWordstaka(toteldue)} <br> আপনার বকেয়া হিসাবটি পরিশেধ করার জন্য শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। <br> প্রয়োজনে: 01728284243  `;
+                      } else if (previousduedom <= 0 && todadyduedom >= 0 && todadyCollectiondom <= 0) {
+//only due
+        let toteldue = todadyduedomNUM;
+        dueoutput =
+          `আজকের বাকি &#x09F3; ${BanglaNumber(todadyduedom)} টাকা<br>
+        মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
+        কথায়: ${BanglaWordstaka(toteldue)} <br>দয়া করে বকেয়া হিসাবটি পরিশোধ করুন। শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। <br> প্রয়োজনে: 01728284243`;
+
       } else if (previousduedom <= 0 && todadyduedom >= 0 && todadyCollectiondom >= 0) {
 //?! joma o bakai
         let toteldue = todadyduedomNUM - todadyCollectiondomNUM;
@@ -109,14 +117,7 @@
                       <br> শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। 
                       <br> প্রয়োজনে: 01728284243  `;
 
-      } else if (previousduedom <= 0 && todadyduedom >= 0 && todadyCollectiondom <= 0) {
-//only due
-        let toteldue = todadyduedomNUM;
-        dueoutput =
-          `আজকের বাকি &#x09F3; ${BanglaNumber(todadyduedom)} টাকা<br>
-        মোট বাকির পরিমাণ &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>3
-        কথায়: ${BanglaWordstaka(toteldue)} <br>দয়া করে বকেয়া হিসাবটি পরিশোধ করুন। শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। <br> প্রয়োজনে: 01728284243`;
-
+      
       } else if (previousduedom >= 0 && todadyduedom >= 0 && todadyCollectiondom <= 0) {
         let toteldue = previousduedomNUM + todadyduedomNUM;
         // privous due & today due
