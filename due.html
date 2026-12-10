@@ -79,6 +79,8 @@
 
   <script>
     console.log("dddd")
+    const today = new Date().toLocaleDateString("bn-BD", dateBangla);
+console.log(today)
 
     function bkassskk() {
       let previousduedom = document.getElementById("previousdue").value;
@@ -169,7 +171,7 @@
       } else {
         dueoutput `সঠি ক তথ্য দিন`;
       }
-      document.getElementById("hemout2").innerHTML = dueoutput;
+      document.getElementById("hemout2").innerHTML = `${dueoutput}<br>${today}`;
     }
     //কেনা ৭০০
     //পরিশোধ ১,৭০০
