@@ -10,6 +10,12 @@
     integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <style>
+    #input_due, #info {
+    background: #e7eaea;
+    padding: 20px 0;
+    font-size: 20px;
+    text-align: left !important;
+}
     .btn_s {
       background: #04f4ec;
       border: 0;
@@ -27,10 +33,24 @@
 </head>
 
 <body>
-  hi
-  <input type="text" name="" id="">
-
+  
   <section id="input_due">
+    <div class="grid">
+      <div class="grid_content">
+        <label for="nameSelect" style="text-align: left;"> গ্রহকের  নাম নির্বাচন করুন:</label>
+        <select id="nameSelect">
+          <option value="">-- নাম নির্বাচন করুন --</option>
+        </select>
+
+      </div>
+      <div class="grid_content">
+        <label for="phoneInput">গ্রহকের মোবাইল নম্বর:</label>
+        <input type="text" id="phoneInput" placeholder="নম্বর এখানে আসবে" readonly />
+      </div>
+    </div>
+    
+  
+
     <div class="grid">
       <div class="grid_content">
         আপনার পাওনাদারের বর্তমান বাকি পরিমাণ :<br />
@@ -51,24 +71,14 @@
       </div>
     </div>
   </section>
-  <div id="hemout2"></div>
-
-  <!-- <a href="https://wa.me/+8801717171044" target="_blank">
-    Send via WhatsApp
-  </a> -->
-  <!-- <input type="text" id="phone" placeholder="8801700000000">
-  <input type="text" id="msg" placeholder="Type your message">
-  <button onclick="sendWhatsApp()">Forward to WhatsApp</button>
-
-  <script>
-    function sendWhatsApp() {
-      var phone = document.getElementById("phone").value;
-      var text = encodeURIComponent(document.getElementById("msg").value);
-      window.open("https://wa.me/" + phone + "?text=" + text, "_blank");
-    }
-  </script> -->
+  <div id="hemout2"></div> 
+  <button class="whatsapp-btn" onclick="shareDivToWhatsApp()">
+    Share on WhatsApp
+  </button> 
+  
 
   <button id="copy-btn" class="btn_s">Copy Text  <i class="fa fa-copy"></i></button>
+  <button onclick="sendWhatsApp()" class="btn_s">Forward to WhatsApp</button>
   <button id="share-btn" class="btn_s">Share</button>
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
@@ -76,12 +86,45 @@
   <script src="./src/js/bangla.js"></script>
   <script src="./src/js/info.js"></script>
   <!-- <script src="./src/js/main.js"></script> -->
+  <script id="contacts-data" type="application/json">
+    [
+      { "name": "প্রিয় আম্মু", "phone": "01717003212" },
+      { "name": "করিম মিয়া", "phone": "+8801717171044" },
+      { "name": "সারা আক্তার", "phone": "01771775131" }
+    ]
+  </script>
 
-  <script>
+ <script>
+    const nameSelect = document.getElementById("nameSelect");
+    const phoneInput = document.getElementById("phoneInput");
+    const rawJson = document.getElementById("contacts-data").textContent;
+    const contacts = JSON.parse(rawJson);
+
+    // option-এর value এবং text দুটোতেই নাম বসানো হয়েছে
+    contacts.forEach((person) => {
+      const option = document.createElement("option");
+      option.value = person.name;
+      option.textContent = person.name;
+      nameSelect.appendChild(option);
+    });
+
+    // সিলেক্ট করা নাম অনুযায়ী মোবাইল নম্বর খুঁজে বসানো
+    nameSelect.addEventListener("change", function () {
+      const selectedName = this.value;
+      if (!selectedName) {
+        phoneInput.value = "";
+        return;
+      }
+
+      const matched = contacts.find((person) => person.name === selectedName);
+      phoneInput.value = matched ? matched.phone : "";
+    });
+
     console.log("dddd")
     const today = new Date().toLocaleDateString("bn-BD", dateBangla);
 console.log(today)
 
+    
     function bkassskk() {
       let previousduedom = document.getElementById("previousdue").value;
       let previousduedombolon = document.getElementById("previousdue").value.trim().length > 0;
@@ -97,6 +140,10 @@ console.log(today)
       console.log(previousduedombolon);
       console.log(todadyduedombolon);
       console.log(todadyCollectiondombolon);
+      let namedom= document.getElementById("nameSelect").value;
+      console.log(namedom);
+      let numbardom= document.getElementById("phoneInput").value;
+      console.log(numbardom);
 
         
 
@@ -139,8 +186,8 @@ console.log(today)
         কথায়: ${BanglaWordstaka(toteldue)}
         <br>আপনার বকেয়া হিসাবটি সমন্বয় করা হলো। দয়া করে বকেয়া হিসাবটি পরিশোধ করুন।  
         <br>শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ।<br> প্রয়োজনে: `;
-}else if (previousduedombolon === true && todadyduedombolon === true  && todadyCollectiondombolon === true) {
-// prrevious  today due and collication
+        }else if (previousduedombolon === true && todadyduedombolon === true  && todadyCollectiondombolon === true) {
+        // prrevious  today due and collication
         let toteldue = previousduedomNUM + todadyduedomNUM - todadyCollectiondomNUM;
         dueoutput =
           `পূর্বের বাকি পরিমাণ : &#x09F3; ${BanglaNumber(previousduedom)}টাকা <br>
@@ -151,8 +198,8 @@ console.log(today)
           আপনার বকেয়া হিসাবটি সমন্বয় করা হলো এবং আপনার বকেয়া হিসাবটি পরিশোধ জন্য অনুরোধ করা হলো।<br>
           শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। 
           <br> প্রয়োজনে:<a href="tel:+8801728284243">০১৭২৮২৮৪২৪৩</a>`;
-}else if (previousduedombolon === true && todadyduedombolon === false  && todadyCollectiondombolon === true) {
-// prrevious  today due and collication
+        }else if (previousduedombolon === true && todadyduedombolon === false  && todadyCollectiondombolon === true) {
+        // prrevious  today due and collication
         let toteldue = previousduedomNUM - todadyCollectiondomNUM;
         if (previousduedom === todadyCollectiondom) {
           tnxxx = `আপনার বকেয়া হিসাবটি পরিশোধ জন্য আপনাকে শোভন অনলাইলের পক্ষ থেকে ধন্যবাদ।`
@@ -166,12 +213,13 @@ console.log(today)
           মোট বাকির পরিমাণ : &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
           কথায়: ${BanglaWordstaka(toteldue)} <br>
           ${tnxxx}
-          <br> প্রয়োজনে:<a href="tel:+8801728284243">০১৭২৮২৮৪২৪৩</a> ssss`;
+          <br> প্রয়োজনে:<a href="tel:+8801728284243">০১৭২৮২৮৪২৪৩</a> `;
 
       } else {
         dueoutput `সঠি ক তথ্য দিন`;
       }
-      document.getElementById("hemout2").innerHTML = `${dueoutput}<br>${today}`;
+      let finalopt = `গ্রহকের নাম: ${namedom}<br> গ্রহকের মোবাইল নম্বর:${BanglaNumber(numbardom)} <br>${today}<br>${dueoutput}`;
+      document.getElementById("hemout2").innerHTML =finalopt;
     }
     //কেনা ৭০০
     //পরিশোধ ১,৭০০
@@ -194,6 +242,23 @@ console.log(today)
       }
     });
 
+    function shareToWhatsApp() {
+        const content = document.getElementById("shareable-content").innerText;
+        const encodedText = encodeURIComponent(content);
+        
+        // Works on both Mobile (App) and Desktop (WhatsApp Web)
+        const whatsappUrl = `https://whatsapp.com{encodedText}`;
+        
+        window.open(whatsappUrl, "_blank");
+      }
+
+    function sendWhatsApp() {
+      var phone = document.getElementById("phoneInput").value;
+      var text = encodeURIComponent(document.getElementById("hemout2").innerText);
+     
+      window.open("https://wa.me/" + phone + "?text=" + text, "_blank");
+    }
+
     // Share button functionality
     shareBtn.addEventListener('click', async () => {
       const text = targetDiv.innerText.trim();
@@ -214,6 +279,7 @@ console.log(today)
       }
     });
   </script>
+  
 
 </body>
 
