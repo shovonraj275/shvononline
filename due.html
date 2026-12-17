@@ -70,7 +70,8 @@
     
   
 
-    <div class="grid">
+  <div id="typeofdr">
+     <div class="grid">
       <div class="grid_content">
         <label for="">আপনার পাওনাদারের বর্তমান বাকি পরিমাণ</label>
         <input type="number" id="previousdue" />
@@ -84,11 +85,34 @@
         <input type="number" id="todadyCollection" />
       </div>
       <div class="grid_content">
-        <button class="Grid_content_Btn" onclick="bkassskk()">
+        <button class="Grid_content_Btn" onclick="dr()">
           Calculation
         </button>
       </div>
     </div>
+    <div id="typeofcr">
+      <!-- দেনাদার -->
+       <div class="grid">
+      <div class="grid_content">
+        <label for="">আপনার পাওনাদারের বর্তমান বাকি পরিমাণ</label>
+        <input type="number" id="previousdue" />
+      </div>
+      <div class="grid_content">
+        আপনার পাওনাদারের আজকের বাকি পরিমাণ : <br />
+        <input type="number" id="todadydue" />
+      </div>
+      <div class="grid_content">
+        আপনার পাওনাদারের আজকের জমার পরিমাণ : <br />
+        <input type="number" id="todadyCollection" />
+      </div>
+      <div class="grid_content">
+        <button class="Grid_content_Btn" onclick="cr()">
+          Calculation
+        </button>
+      </div>
+    </div>
+    </div>
+  </div>
     <div id="hemout2"></div> 
   <button class="whatsapp-btn" onclick="shareDivToWhatsApp()">
     Share on WhatsApp
@@ -109,10 +133,12 @@
   <script id="contacts-data" type="application/json">
     [
       { "name": "প্রিয় আম্মু", "phone": "01717003212" },
+      { "name": "প্রিয় আব্বু", "phone": "01755747575" },
       { "name": "করিম মিয়া", "phone": "01717171044" },
       { "name": "নাজমুল স্যার", "phone": "01717012766" },
       { "name": "মল্লিকা ম্যাম", "phone": "01727161699" },
       { "name": "হিমেল স্যার", "phone": "01770976588" },
+      { "name": "মিলু ফুফা", "phone": "01725318386" },
       { "name": "রাকীর", "phone": "01743620649" }
     ]
   </script>
@@ -151,7 +177,104 @@ console.log(today)
     console.log(X.target.value)
   })
   
-    function bkassskk() {
+  
+    function dr() {
+      let previousduedom = document.getElementById("previousdue").value;
+      let previousduedombolon = document.getElementById("previousdue").value.trim().length > 0;
+      let previousduedomNUM = Number(previousduedom)
+      let todadyduedom = document.getElementById("todadydue").value
+      let todadyduedombolon = document.getElementById("todadydue").value.trim().length > 0
+      let todadyduedomNUM = Number(todadyduedom);
+      let todadyCollectiondom = document.getElementById("todadyCollection").value;
+      let todadyCollectiondombolon = document.getElementById("todadyCollection").value.trim().length > 0;
+      let todadyCollectiondomNUM = Number(todadyCollectiondom)
+      console.log(previousduedom.toLocaleString("bn-BD"))
+      console.log(BanglaNumber(todadyduedom))
+      console.log(previousduedombolon);
+      console.log(todadyduedombolon);
+      console.log(todadyCollectiondombolon);
+      let namedom= document.getElementById("nameSelect").value;
+      console.log(namedom);
+      let numbardom= document.getElementById("phoneInput").value;
+      console.log(numbardom);
+
+        
+
+      if (previousduedombolon === true && todadyduedombolon ===false && todadyCollectiondombolon ===false) {
+        dueoutput = `আপনার বাকি পরিমাণ : &#x09F3; ${BanglaNumber(previousduedom)} (${BanglaWordstaka(previousduedomNUM)}) আপনার বকেয়া হিসাবটি পরিশোধ জন্য অনুরোধ করা হলো।<br>
+        শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ।<br> প্রয়োজনে:<a href="tel:+8801728284243">০১৭২৮২৮৪২৪৩</a>
+`
+      } else if (previousduedombolon === true && todadyduedombolon === true && todadyCollectiondombolon ===false) {
+//?! privious due o TODAY bakai
+        let toteldue = previousduedomNUM + todadyduedomNUM;
+        dueoutput =`পূর্বের বাকি &#x09F3; ${BanglaNumber(previousduedom)}টাকা <br>
+                      আজকের বাকি &#x09F3; ${BanglaNumber(todadyduedom)} টাকা<br>
+                      মোট বাকির পরিমাণ : &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
+                      কথায়: ${BanglaWordstaka(toteldue)} <br> আপনার বকেয়া হিসাবটি সমন্বয় করা হলো এবং আপনার বকেয়া হিসাবটি পরিশোধ জন্য অনুরোধ করা হলো। <br>শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। <br> প্রয়োজনে:<a href="tel:+8801728284243">০১৭২৮২৮৪২৪৩</a>  `;
+                      } else if (previousduedombolon ===false && todadyduedombolon === true  && todadyCollectiondombolon ===false) {
+        //only due
+                let toteldue = todadyduedomNUM;
+                dueoutput = `আজকের বাকি পরিমাণ : &#x09F3; ${BanglaNumber(todadyduedom)} টাকা<br>
+                মোট বাকির পরিমাণ : &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
+                কথায়: ${BanglaWordstaka(toteldue)} <br>আপনার বকেয়া হিসাবটি পরিশোধ জন্য অনুরোধ করা হলো।<br> শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। <br> প্রয়োজনে:<a href="tel:+8801728284243">০১৭২৮২৮৪২৪৩</a>`;
+
+      } else if (previousduedombolon ===false && todadyduedombolon === true && todadyCollectiondombolon === true) {
+//?! joma o bakai
+        let toteldue = todadyduedomNUM - todadyCollectiondomNUM;
+        dueoutput =` আজকের বাকি পরিমাণ : &#x09F3; ${BanglaNumber(todadyduedom)} টাকা <br>
+                      আজকের জমা পরিমাণ : &#x09F3; ${BanglaNumber(todadyCollectiondom)} টাকা<br>
+                      মোট বাকির পরিমাণ : &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
+                      কথায়: ${BanglaWordstaka(toteldue)} 
+                      <br> আপনার বকেয়া হিসাবটি সমন্বয় করা হলো এবং আপনার বকেয়া হিসাবটি পরিশোধ জন্য অনুরোধ করা হলো।
+                      <br> শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। 
+                      <br> প্রয়োজনে:<a href="tel:+8801728284243">০১৭২৮২৮৪২৪৩</a>  `;
+
+      
+      } else if (previousduedombolon === true && todadyduedombolon === true  && todadyCollectiondombolon ===false) {
+        let toteldue = previousduedomNUM + todadyduedomNUM;
+        // privous due & today due
+        dueoutput = `পূর্বের বাকি পরিমাণ : &#x09F3; ${BanglaNumber(previousduedom)}টাকা <br>
+        আজকের বাকি পরিমাণ : &#x09F3; ${BanglaNumber(todadyduedom)} টাকা<br>
+        মোট বাকির পরিমাণ : &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
+        কথায়: ${BanglaWordstaka(toteldue)}
+        <br>আপনার বকেয়া হিসাবটি সমন্বয় করা হলো। দয়া করে বকেয়া হিসাবটি পরিশোধ করুন।  
+        <br>শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ।<br> প্রয়োজনে: `;
+        }else if (previousduedombolon === true && todadyduedombolon === true  && todadyCollectiondombolon === true) {
+        // prrevious  today due and collication
+        let toteldue = previousduedomNUM + todadyduedomNUM - todadyCollectiondomNUM;
+        dueoutput =
+          `পূর্বের বাকি পরিমাণ : &#x09F3; ${BanglaNumber(previousduedom)}টাকা <br>
+          আজকের বাকি পরিমাণ : &#x09F3; ${BanglaNumber(todadyduedom)} টাকা<br>
+          আজকের জমা পরিমাণ : &#x09F3; ${BanglaNumber(todadyCollectiondom)} টাকা<br>
+          মোট বাকির পরিমাণ : &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
+          কথায়: ${BanglaWordstaka(toteldue)} <br>
+          আপনার বকেয়া হিসাবটি সমন্বয় করা হলো এবং আপনার বকেয়া হিসাবটি পরিশোধ জন্য অনুরোধ করা হলো।<br>
+          শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। 
+          <br> প্রয়োজনে:<a href="tel:+8801728284243">০১৭২৮২৮৪২৪৩</a>`;
+        }else if (previousduedombolon === true && todadyduedombolon === false  && todadyCollectiondombolon === true) {
+        // prrevious  today due and collication
+        let toteldue = previousduedomNUM - todadyCollectiondomNUM;
+        if (previousduedom === todadyCollectiondom) {
+          tnxxx = `আপনার বকেয়া হিসাবটি পরিশোধ জন্য আপনাকে শোভন অনলাইলের পক্ষ থেকে ধন্যবাদ।`
+        } else if(previousduedom > todadyCollectiondom) {
+          tnxxx= `আপনার বকেয়া হিসাবটি সমন্বয় করা হলো এবং আপনার বকেয়া হিসাবটি পরিশোধ জন্য অনুরোধ করা হলো।<br>
+          শোভন অনলাইলের পক্ষ থেকে আপনাকে ধন্যবাদ। `
+        }
+        dueoutput =
+          `পূর্বের বাকি পরিমাণ : &#x09F3; ${BanglaNumber(previousduedom)}টাকা <br>
+          আজকের জমা পরিমাণ : &#x09F3; ${BanglaNumber(todadyCollectiondom)} টাকা<br>
+          মোট বাকির পরিমাণ : &#x09F3; ${BanglaNumber(toteldue)} টাকা<br>
+          কথায়: ${BanglaWordstaka(toteldue)} <br>
+          ${tnxxx}
+          <br> প্রয়োজনে:<a href="tel:+8801728284243">০১৭২৮২৮৪২৪৩</a> `;
+
+      } else {
+        dueoutput `সঠি ক তথ্য দিন`;
+      }
+      let finalopt = `গ্রহকের নাম: ${namedom}<br> গ্রহকের মোবাইল নম্বর:${BanglaNumber(numbardom)} <br>${today}<br>${dueoutput}`;
+      document.getElementById("hemout2").innerHTML =finalopt;
+    }
+    function cr() {
       let previousduedom = document.getElementById("previousdue").value;
       let previousduedombolon = document.getElementById("previousdue").value.trim().length > 0;
       let previousduedomNUM = Number(previousduedom)
